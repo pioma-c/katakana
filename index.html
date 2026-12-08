@@ -308,10 +308,6 @@
     border: 1px solid rgba(15,23,42,0.2);
     flex-shrink: 0;
   }
-  .mix-pill {
-    font-size: 9px; font-weight: 900; padding: 0px 4px; border-radius: 4px;
-    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
-  }
   .pos-alert-pill {
     font-size: 9px; font-weight: 900; padding: 0px 5px; border-radius: 4px;
     background: #ef4444; color: #ffffff;
@@ -887,7 +883,6 @@ const I18N = {
     thNat: "国籍",
     typePure: "純カタカナ",
     typeMixed: "漢字＋カタカナ混在",
-    mixBadge: "混",
     mgrRole: "監督",
     roles: { GK: "GK", DF: "DF", MF: "MF", OMF: "OMF", FW: "FW" },
     resClubPos: (club, pos) => `${club} · ${pos}`,
@@ -983,7 +978,6 @@ const I18N = {
     thNat: "Nationality",
     typePure: "Pure Katakana",
     typeMixed: "Kanji + Katakana",
-    mixBadge: "MIX",
     mgrRole: "MGR",
     roles: { GK: "GK", DF: "DF", MF: "MF", OMF: "AMF", FW: "FW" },
     resClubPos: (club, pos) => `${club} · ${pos}`,
@@ -1079,7 +1073,6 @@ const I18N = {
     thNat: "Nacionalidade",
     typePure: "Katakana Puro",
     typeMixed: "Kanji + Katakana",
-    mixBadge: "MISTO",
     mgrRole: "TÉC",
     roles: { GK: "GOL", DF: "DEF", MF: "MEI", OMF: "MO", FW: "ATA" },
     resClubPos: (club, pos) => `${club} · ${pos}`,
@@ -1646,7 +1639,6 @@ function render(animate = false) {
         <div class="player-meta-row">
           <span class="club-dot"></span>
           <span>${cShort(p.club)}</span>
-          ${p.type === "mixed" ? `<span class="mix-pill">${L.mixBadge}</span>` : ""}
           ${isEmergencyGk ? `<span class="pos-alert-pill">${L.posAlert(roleLabel(p.pos))}</span>` : ""}
         </div>
       </div>
@@ -1711,7 +1703,6 @@ function render(animate = false) {
         <div class="reserve-name">${pName(p)}</div>
         <div class="reserve-sub">
           <span>${L.resClubPos(cShort(p.club), roleLabel(p.pos))}</span>
-          ${p.type === "mixed" ? `<span class="mix-pill">${L.mixBadge}</span>` : ""}
         </div>
       </div>
       <div class="row-actions">
@@ -1829,7 +1820,7 @@ function renderRosterModalList() {
       <div class="kit-wrap">${renderKitVisual(p, false)}</div>
       <div class="roster-item-info">
         <div class="roster-item-name">${pName(p)}</div>
-        <div class="roster-item-sub">#${p.num} · ${cShort(p.club)} · ${roleLabel(p.pos)}${p.type === "mixed" ? ` · ${L.mixBadge}` : ""}</div>
+        <div class="roster-item-sub">#${p.num} · ${cShort(p.club)} · ${roleLabel(p.pos)}</div>
       </div>
       ${inStarter ? `<span class="squad-pill">${L.pillStarter}</span>` : (inBench ? `<span class="squad-pill bench">${L.pillBench}</span>` : "")}
     `;
@@ -2171,7 +2162,7 @@ async function exportPng() {
 
     ctx.fillStyle = "#475569";
     ctx.font = `800 13.5px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif`;
-    const subTxt = `${cShort(p.club)} · ${roleLabel(p.pos)}${p.type === "mixed" ? ` [${L.mixBadge}]` : ""}`;
+    const subTxt = `${cShort(p.club)} · ${roleLabel(p.pos)}`;
     ctx.fillText(subTxt, cx + 4, plateY + 55, plateW - 22);
   });
 
@@ -2239,7 +2230,7 @@ async function exportPng() {
 
     ctx.fillStyle = "#475569";
     ctx.font = "700 14px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
-    const sub = `${cName(p.club)} · ${roleLabel(p.pos)}${p.type === "mixed" ? ` [${L.mixBadge}]` : ""}`;
+    const sub = `${cName(p.club)} · ${roleLabel(p.pos)}`;
     ctx.fillText(sub, cx0 + 84, cy0 + Math.round(rowH * 0.80), cw - 98);
   });
 
