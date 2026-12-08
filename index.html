@@ -6,17 +6,15 @@
 <title>J1 カタカナ選手 シャッフラー</title>
 <style>
   :root {
-    --bg-page: #f5f7f9;
+    --bg-page: #f2f5f8;
     --bg-card: #ffffff;
-    --ink: #111827;
+    --ink: #0f172a;
     --muted: #5b6472;
-    --line: #e2e7ee;
+    --line: #dfe5ee;
     --accent: #d91c24;
     --accent-hover: #b8141b;
-    --pitch-dark: #256f36;
-    --pitch-light: #2e8442;
     --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
-    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.12);
+    --shadow-md: 0 10px 28px rgba(15, 23, 42, 0.11);
   }
   * { box-sizing: border-box; }
   html, body {
@@ -28,10 +26,11 @@
     -webkit-font-smoothing: antialiased;
   }
   .app-shell {
-    max-width: 1320px;
+    max-width: 1360px;
     margin: 0 auto;
     padding: 16px 14px 32px;
   }
+
   /* Header */
   .top-header {
     background: var(--bg-card);
@@ -41,7 +40,7 @@
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 11px;
     margin-bottom: 14px;
   }
   .header-row-1 {
@@ -51,169 +50,78 @@
     justify-content: space-between;
     gap: 10px 14px;
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
+  .brand { display: flex; align-items: center; gap: 12px; }
   .brand-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 11px;
-    background: #111827;
-    color: #ffffff;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    font-size: 20px;
-    position: relative;
-    flex-shrink: 0;
+    width: 42px; height: 42px; border-radius: 11px;
+    background: #111827; color: #ffffff;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px; position: relative; flex-shrink: 0;
   }
   .brand-mark::after {
-    content: "";
-    position: absolute;
-    right: 6px;
-    bottom: 6px;
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
+    content: ""; position: absolute; right: 6px; bottom: 6px;
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent);
   }
   .brand-title {
-    margin: 0;
-    font-size: 22px;
-    font-weight: 900;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
-    color: #0f172a;
+    margin: 0; font-size: 22px; font-weight: 900;
+    letter-spacing: -0.02em; line-height: 1.15; color: #0f172a;
   }
-  .brand-sub {
-    margin: 2px 0 0;
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--muted);
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
+  .brand-sub { margin: 2px 0 0; font-size: 11.5px; font-weight: 700; color: var(--muted); }
+  .header-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+
   .lang-switch, .filter-switch {
-    display: inline-flex;
-    align-items: center;
-    background: #f1f5f9;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 3px;
-    gap: 2px;
+    display: inline-flex; align-items: center;
+    background: #f1f5f9; border: 1px solid var(--line);
+    border-radius: 10px; padding: 3px; gap: 2px;
   }
   .lang-btn, .filter-btn {
-    border: none;
-    background: transparent;
-    color: #475569;
-    font: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 5px 10px;
-    border-radius: 7px;
-    cursor: pointer;
-    line-height: 1.15;
-    white-space: nowrap;
+    border: none; background: transparent; color: #475569;
+    font: inherit; font-size: 12px; font-weight: 800;
+    padding: 5px 10px; border-radius: 7px; cursor: pointer;
+    line-height: 1.15; white-space: nowrap;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
   .lang-btn:hover, .filter-btn:hover { color: #0f172a; }
   .lang-btn.active, .filter-btn.active {
-    background: #111827;
-    color: #ffffff;
+    background: #111827; color: #ffffff;
     box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
   }
+
   .controls-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px 10px;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px;
   }
   .ctrl-group {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #f8fafc;
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    padding: 5px 10px;
-    font-size: 12.5px;
-    font-weight: 700;
-    color: #334155;
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #f8fafc; border: 1px solid var(--line);
+    border-radius: 10px; padding: 5px 10px;
+    font-size: 12.5px; font-weight: 700; color: #334155;
   }
   .ctrl-group select {
-    border: none;
-    background: transparent;
-    font: inherit;
-    font-weight: 800;
-    color: #0f172a;
-    cursor: pointer;
-    outline: none;
-    padding-right: 4px;
+    border: none; background: transparent; font: inherit; font-weight: 800;
+    color: #0f172a; cursor: pointer; outline: none; padding-right: 4px;
   }
   .btn {
-    border: 1px solid var(--line);
-    background: #ffffff;
-    color: #111827;
-    font: inherit;
-    font-size: 12.5px;
-    font-weight: 800;
-    border-radius: 10px;
-    padding: 8px 13px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    transition: transform 0.12s ease, background-color 0.15s ease;
-    white-space: nowrap;
+    border: 1px solid var(--line); background: #ffffff; color: #111827;
+    font: inherit; font-size: 12.5px; font-weight: 800; border-radius: 10px;
+    padding: 8px 13px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    transition: transform 0.12s ease, background-color 0.15s ease; white-space: nowrap;
   }
   .btn:hover { background: #f1f5f9; }
   .btn:active { transform: translateY(1px); }
   .btn-primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #ffffff;
-    box-shadow: 0 4px 12px rgba(217, 28, 36, 0.28);
-    padding: 8px 16px;
-    font-size: 13.5px;
+    background: var(--accent); border-color: var(--accent); color: #ffffff;
+    box-shadow: 0 4px 12px rgba(217, 28, 36, 0.28); padding: 8px 18px; font-size: 13.5px;
   }
   .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
   .btn-dark { background: #111827; border-color: #111827; color: #ffffff; }
   .btn-dark:hover { background: #1f2937; }
   .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-  .chaos-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: #111827;
-    color: #ffffff;
-    border-radius: 10px;
-    padding: 7px 11px;
-    font-size: 12px;
-    font-weight: 800;
-    margin-left: auto;
-  }
-  .chaos-stars { color: #facc15; letter-spacing: 1px; font-size: 13px; }
 
   /* Custom Formation Bar */
   .custom-bar {
-    display: none;
-    background: #ffffff;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    padding: 10px 14px;
-    margin-bottom: 14px;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px 16px;
-    box-shadow: var(--shadow-sm);
+    display: none; background: #ffffff; border: 1px solid var(--line);
+    border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+    align-items: center; flex-wrap: wrap; gap: 10px 16px; box-shadow: var(--shadow-sm);
   }
   .custom-bar.open { display: flex; }
   .custom-item { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 800; }
@@ -232,7 +140,7 @@
   /* Main Board Layout */
   .board-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 338px;
+    grid-template-columns: minmax(0, 1fr) 348px;
     gap: 16px;
     align-items: stretch;
   }
@@ -248,8 +156,8 @@
   .pitch-stage {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 10.8;
-    min-height: 550px;
+    aspect-ratio: 16 / 11;
+    min-height: 590px;
     user-select: none;
   }
   .pitch-svg {
@@ -257,90 +165,32 @@
   }
   .pitch-players { position: absolute; inset: 0; }
 
-  /* Kit Badge Avatar */
-  .avatar-wrap {
+  /* Jersey SVG & Photo */
+  .kit-wrap {
     position: relative;
-    width: 68px;
-    height: 68px;
-  }
-  .avatar-ring {
-    width: 68px;
-    height: 68px;
-    border-radius: 50%;
-    background: var(--club-color, #111827);
-    border: 3.5px solid #ffffff;
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.34), 0 0 0 2px var(--club-accent, #111827);
-    overflow: hidden;
+    width: 58px;
+    height: 54px;
     display: flex;
     align-items: center;
     justify-content: center;
-    position: relative;
+    flex-shrink: 0;
   }
-  .avatar-ring img {
-    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; background: #fff;
-  }
-  .kit-badge {
+  .kit-svg {
     width: 100%;
     height: 100%;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    position: relative;
-    color: var(--club-fg, #ffffff);
-    background: linear-gradient(155deg, var(--club-color, #111827) 0%, var(--club-color, #111827) 66%, var(--club-accent, #111827) 66.5%, var(--club-accent, #111827) 100%);
-    text-shadow: 0 1px 2px rgba(0,0,0,0.28);
+    display: block;
+    filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.36));
+    overflow: visible;
   }
-  .kit-badge.light-fg {
-    text-shadow: none;
+  .photo-circle {
+    width: 54px; height: 54px; border-radius: 50%; overflow: hidden;
+    border: 3px solid #ffffff;
+    box-shadow: 0 5px 12px rgba(0,0,0,0.34), 0 0 0 2px var(--club-color, #111827);
+    background: #ffffff;
   }
-  .kit-num {
-    font-size: 22px;
-    font-weight: 900;
-    line-height: 1;
-    letter-spacing: -0.04em;
-    margin-top: 2px;
-  }
-  .kit-init {
-    font-size: 10px;
-    font-weight: 900;
-    letter-spacing: 0.06em;
-    opacity: 0.94;
-    margin-top: 2px;
-    padding: 0 4px;
-    border-radius: 3px;
-    background: rgba(0,0,0,0.22);
-    color: #ffffff;
-  }
-  .kit-badge.mgr-badge {
-    background: linear-gradient(145deg, #1e293b 0%, #0f172a 68%, var(--club-color, #d91c24) 68.5%, var(--club-color, #d91c24) 100%);
-    color: #ffffff;
-  }
-  .kit-badge.mgr-badge .kit-num {
-    font-size: 17px;
-    letter-spacing: 0.04em;
-  }
-  .kit-badge.mgr-badge .kit-init {
-    font-size: 9px;
-    background: rgba(255,255,255,0.16);
-  }
-  .type-dot {
-    position: absolute;
-    bottom: -1px;
-    left: -3px;
-    font-size: 9px;
-    font-weight: 900;
-    padding: 1px 4px;
-    border-radius: 999px;
-    border: 1.5px solid #ffffff;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
-    background: #0ea5e9;
-    color: #ffffff;
-    line-height: 1.1;
-  }
-  .type-dot.mixed { background: #f59e0b; color: #111827; }
+  .photo-circle img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-  /* Player Node on Pitch */
+  /* Pitch Player Node: NAME-FIRST HERO DESIGN */
   .player-node {
     position: absolute;
     transform: translate(-50%, -50%);
@@ -349,81 +199,134 @@
     align-items: center;
     cursor: pointer;
     z-index: 2;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-    width: 144px;
+    transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    width: 174px;
   }
-  .player-node:hover { z-index: 20; transform: translate(-50%, -52%) scale(1.04); }
-  .player-node.selected .avatar-ring {
-    box-shadow: 0 0 0 4px #facc15, 0 8px 20px rgba(0, 0, 0, 0.45);
-  }
-  .player-node.anim-pop { animation: popIn 0.32s cubic-bezier(0.2, 0.9, 0.25, 1.15); }
+  .player-node:hover { z-index: 25; transform: translate(-50%, -53%) scale(1.04); }
+  .player-node.anim-pop { animation: popIn 0.3s cubic-bezier(0.2, 0.9, 0.25, 1.15); }
   @keyframes popIn {
-    0% { opacity: 0.2; transform: translate(-50%, -50%) scale(0.76); }
+    0% { opacity: 0.2; transform: translate(-50%, -50%) scale(0.8); }
     100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
   }
+
+  .player-node .name-card {
+    margin-top: -5px;
+    position: relative;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.97);
+    color: #0f172a;
+    border-radius: 10px;
+    padding: 6px 8px 5px 11px;
+    border: 1.5px solid rgba(15, 23, 42, 0.14);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    text-align: center;
+    overflow: hidden;
+  }
+  .player-node .name-card::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 6px;
+    background: var(--club-color, #d91c24);
+  }
+  .player-node.selected .name-card {
+    background: #fefce8;
+    border-color: #eab308;
+    box-shadow: 0 0 0 3.5px #facc15, 0 10px 24px rgba(0, 0, 0, 0.42);
+  }
+  .player-node.selected .kit-svg {
+    filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95)) drop-shadow(0 4px 8px rgba(0,0,0,0.4));
+  }
+
+  .player-name {
+    font-size: 13.5px;
+    font-weight: 900;
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: #0f172a;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .player-name.long-name {
+    font-size: 12px;
+    letter-spacing: -0.03em;
+  }
+  .player-meta-row {
+    margin-top: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: 10px;
+    font-weight: 800;
+    color: #475569;
+    line-height: 1.15;
+  }
+  .club-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--club-color, #111827);
+    border: 1px solid rgba(15,23,42,0.2);
+    flex-shrink: 0;
+  }
+  .mix-pill {
+    font-size: 9px; font-weight: 900; padding: 0px 4px; border-radius: 4px;
+    background: #fef3c7; color: #92400e; border: 1px solid #fcd34d;
+  }
+  .pos-alert-pill {
+    font-size: 9px; font-weight: 900; padding: 0px 5px; border-radius: 4px;
+    background: #ef4444; color: #ffffff;
+  }
+
+  /* 4-in-row / 5-in-row compact width */
+  .player-node.row-4 { width: 158px; }
+  .player-node.row-4 .player-name { font-size: 12.5px; }
+  .player-node.row-4 .player-name.long-name { font-size: 11.2px; }
+  .player-node.row-5plus { width: 134px; }
+  .player-node.row-5plus .kit-wrap { width: 48px; height: 45px; }
+  .player-node.row-5plus .name-card { padding: 5px 6px 4px 9px; }
+  .player-node.row-5plus .player-name { font-size: 11.5px; }
+  .player-node.row-5plus .player-name.long-name { font-size: 10.2px; }
+
   .mini-btn {
     position: absolute;
     width: 21px; height: 21px; border-radius: 50%;
     border: 1.5px solid #ffffff;
-    background: rgba(15, 23, 42, 0.88);
-    color: #ffffff; font-size: 10.5px; font-weight: 900;
+    background: rgba(15, 23, 42, 0.86);
+    color: #ffffff; font-size: 10px; font-weight: 900;
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; padding: 0; line-height: 1;
-    box-shadow: 0 2px 6px rgba(0,0,0,0.32);
-    transition: transform 0.12s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.28);
+    transition: transform 0.12s ease, opacity 0.15s ease;
+    z-index: 4;
   }
-  .mini-btn:hover { transform: scale(1.12); }
-  .lock-btn { top: -4px; left: -5px; opacity: 0.82; }
-  .lock-btn.locked { opacity: 1; background: #f59e0b; color: #111827; }
-  .info-btn { top: -4px; right: -5px; font-style: italic; font-family: Georgia, serif; opacity: 0.88; }
-  .name-plate {
-    margin-top: 5px;
-    background: rgba(12, 16, 24, 0.92);
-    color: #ffffff;
-    border-radius: 7px;
-    padding: 4px 7px 4px 6px;
-    border-left: 4px solid var(--club-color, #d91c24);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-    text-align: center;
-    max-width: 146px;
-    min-width: 98px;
-  }
-  .player-name {
-    font-size: 11px; font-weight: 900; line-height: 1.2;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .player-club {
-    font-size: 9.5px; font-weight: 700; color: #cbd5e1; line-height: 1.2; margin-top: 1px;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  }
-  .label-short { display: none; }
-  .pos-alert {
-    position: absolute; bottom: -2px; right: -4px;
-    background: #ef4444; color: #ffffff;
-    font-size: 8.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
-    border: 1.5px solid #ffffff; box-shadow: 0 2px 5px rgba(0,0,0,0.3);
-  }
+  .mini-btn:hover { transform: scale(1.12); opacity: 1; }
+  .kit-wrap .lock-btn { top: -4px; left: -12px; opacity: 0.72; }
+  .kit-wrap .lock-btn.locked { opacity: 1; background: #f59e0b; color: #111827; }
+  .kit-wrap .info-btn { top: -4px; right: -12px; font-style: italic; font-family: Georgia, serif; opacity: 0.78; }
 
-  /* Sidebar: Manager + Bench 9 */
+  /* Sidebar: Manager + Bench 9 (Name-First List!) */
   .sidebar-card {
     background: var(--bg-card);
     border: 1px solid var(--line);
     border-radius: 18px;
-    padding: 13px 12px;
+    padding: 12px;
     box-shadow: var(--shadow-md);
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
   .side-head {
     background: #111827;
     color: #ffffff;
-    text-align: center;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 900;
-    padding: 7px 10px;
-    border-radius: 10px;
-    letter-spacing: 0.04em;
+    padding: 6px 10px;
+    border-radius: 9px;
+    letter-spacing: 0.03em;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -431,82 +334,99 @@
   .side-head-btn {
     border: 1px solid rgba(255,255,255,0.28);
     background: rgba(255,255,255,0.12);
-    color: #ffffff;
-    font: inherit;
-    font-size: 11px;
-    font-weight: 800;
-    padding: 3px 8px;
-    border-radius: 6px;
-    cursor: pointer;
+    color: #ffffff; font: inherit; font-size: 11px; font-weight: 800;
+    padding: 3px 8px; border-radius: 6px; cursor: pointer;
   }
-  .side-head-btn:hover { background: rgba(255,255,255,0.22); }
+  .side-head-btn:hover { background: rgba(255,255,255,0.24); }
 
   /* Manager Card */
   .manager-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: 13px;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 12px;
     background: linear-gradient(135deg, #f8fafc 0%, #eef2f7 100%);
     border: 1.5px solid #cbd5e1;
-    cursor: pointer;
-    position: relative;
+    border-left: 5px solid var(--club-color, #111827);
+    cursor: pointer; position: relative;
     transition: border-color 0.15s ease, box-shadow 0.15s ease;
   }
   .manager-box:hover { border-color: #64748b; box-shadow: var(--shadow-sm); }
-  .manager-box .avatar-wrap, .manager-box .avatar-ring { width: 54px; height: 54px; flex-shrink: 0; }
-  .manager-box .mini-btn { width: 19px; height: 19px; font-size: 9.5px; }
+  .manager-box .kit-wrap { width: 44px; height: 42px; }
   .manager-meta { min-width: 0; flex: 1; }
-  .manager-role-pill {
-    display: inline-block;
-    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 999px;
-    background: #111827; color: #facc15; margin-bottom: 3px;
-  }
   .manager-name {
-    font-size: 13px; font-weight: 900; color: #0f172a;
+    font-size: 14.5px; font-weight: 900; color: #0f172a; line-height: 1.2;
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
   .manager-club {
-    font-size: 11px; font-weight: 700; color: #475569;
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    margin-top: 2px; font-size: 11px; font-weight: 700; color: #475569;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .mgr-tag {
+    font-size: 9.5px; font-weight: 900; padding: 1px 6px; border-radius: 4px;
+    background: #111827; color: #facc15;
   }
 
-  /* Bench 9 grid */
+  /* Bench 9: Single-Column Wide Name List */
   .reserve-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 7px;
-    align-content: start;
-    flex: 1;
-  }
-  .reserve-node {
-    position: relative;
     display: flex;
     flex-direction: column;
+    gap: 5px;
+    flex: 1;
+  }
+  .reserve-row {
+    display: flex;
     align-items: center;
-    padding: 7px 5px 6px;
-    border-radius: 12px;
-    background: #f8fafc;
+    gap: 9px;
+    padding: 5px 8px 5px 9px;
+    border-radius: 10px;
+    background: #ffffff;
     border: 1.5px solid #e2e8f0;
+    border-left: 5px solid var(--club-color, #111827);
     cursor: pointer;
-    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
   }
-  .reserve-node:hover { transform: translateY(-1px); border-color: #94a3b8; box-shadow: var(--shadow-sm); }
-  .reserve-node.selected {
-    border-color: #eab308; background: #fefce8; box-shadow: 0 0 0 3px rgba(234, 179, 8, 0.35);
+  .reserve-row:hover { background: #f8fafc; border-color: #94a3b8; border-left-color: var(--club-color, #111827); }
+  .reserve-row.selected {
+    background: #fefce8;
+    border-color: #eab308;
+    border-left-color: var(--club-color, #eab308);
+    box-shadow: 0 0 0 2.5px rgba(234, 179, 8, 0.38);
   }
-  .reserve-node .avatar-wrap, .reserve-node .avatar-ring { width: 48px; height: 48px; }
-  .reserve-node .avatar-ring { border-width: 2.5px; }
-  .reserve-node .kit-num { font-size: 16px; }
-  .reserve-node .kit-init { font-size: 8.5px; }
-  .reserve-node .mini-btn { width: 18px; height: 18px; font-size: 9px; }
-  .reserve-node .type-dot { font-size: 8px; padding: 0 3px; }
-  .reserve-node .name-plate {
-    min-width: 0; width: 100%; max-width: 100%; margin-top: 5px; padding: 3px 4px;
+  .reserve-row .kit-wrap { width: 38px; height: 35px; }
+  .reserve-row .photo-circle { width: 35px; height: 35px; border-width: 2px; }
+  .reserve-info { min-width: 0; flex: 1; }
+  .reserve-name {
+    font-size: 13.5px;
+    font-weight: 900;
+    color: #0f172a;
+    line-height: 1.2;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .reserve-node .player-name { font-size: 10px; }
-  .reserve-node .player-club { font-size: 8.8px; }
+  .reserve-sub {
+    margin-top: 2px;
+    font-size: 10.5px;
+    font-weight: 700;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .row-actions {
+    display: flex; align-items: center; gap: 4px; flex-shrink: 0;
+  }
+  .row-btn {
+    width: 24px; height: 24px; border-radius: 7px;
+    border: 1px solid #e2e8f0; background: #f8fafc; color: #334155;
+    font-size: 11px; font-weight: 900; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; padding: 0;
+  }
+  .row-btn:hover { background: #e2e8f0; color: #0f172a; }
+  .row-btn.locked { background: #f59e0b; border-color: #d97706; color: #111827; }
+  .row-btn.info { font-style: italic; font-family: Georgia, serif; }
 
   /* Bottom Analysis & Actions */
   .bottom-panel {
@@ -514,7 +434,7 @@
     background: var(--bg-card);
     border: 1px solid var(--line);
     border-radius: 16px;
-    padding: 15px 18px;
+    padding: 14px 18px;
     box-shadow: var(--shadow-sm);
     display: flex;
     flex-wrap: wrap;
@@ -523,7 +443,7 @@
     gap: 14px 18px;
   }
   .diag-box { flex: 1 1 460px; min-width: 260px; }
-  .diag-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .diag-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
   .diag-tag {
     font-size: 11.5px; font-weight: 800; padding: 4px 9px; border-radius: 999px;
     background: #f1f5f9; color: #334155; border: 1px solid #e2e8f0;
@@ -554,11 +474,11 @@
   }
   .modal-backdrop.open { display: flex; }
   .modal-card {
-    background: #ffffff; border-radius: 18px; width: 100%; max-width: 410px;
+    background: #ffffff; border-radius: 18px; width: 100%; max-width: 420px;
     padding: 20px 20px 18px; box-shadow: 0 24px 60px rgba(0,0,0,0.3); position: relative;
     max-height: 88vh; display: flex; flex-direction: column;
   }
-  .modal-card.wide { max-width: 780px; }
+  .modal-card.wide { max-width: 820px; }
   .modal-close {
     position: absolute; top: 12px; right: 12px; width: 32px; height: 32px;
     border-radius: 50%; border: 1px solid var(--line); background: #f8fafc;
@@ -566,19 +486,18 @@
   }
   .modal-title { margin: 0 36px 12px 0; font-size: 18px; font-weight: 900; color: #0f172a; }
   .modal-profile-head { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
-  .modal-avatar { width: 76px; height: 76px; flex-shrink: 0; }
-  .modal-avatar .avatar-ring { width: 76px; height: 76px; }
-  .modal-name { margin: 0; font-size: 18px; font-weight: 900; color: #0f172a; }
-  .modal-en { margin: 3px 0 0; font-size: 11.5px; color: var(--muted); word-break: break-word; }
+  .modal-avatar { width: 72px; height: 68px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+  .modal-avatar .kit-wrap { width: 70px; height: 66px; }
+  .modal-avatar .photo-circle { width: 68px; height: 68px; }
+  .modal-name { margin: 0; font-size: 20px; font-weight: 900; color: #0f172a; line-height: 1.25; }
+  .modal-en { margin: 4px 0 0; font-size: 12px; color: var(--muted); word-break: break-word; }
   .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .spec-table th, .spec-table td { padding: 8px 6px; border-bottom: 1px solid #eef2f6; text-align: left; }
   .spec-table th { color: var(--muted); font-weight: 700; width: 38%; }
   .spec-table td { font-weight: 800; color: #0f172a; }
 
   /* Roster Browser Modal */
-  .roster-tools {
-    display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center;
-  }
+  .roster-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; align-items: center; }
   .roster-tools input, .roster-tools select {
     border: 1px solid var(--line); border-radius: 9px; padding: 7px 10px;
     font: inherit; font-size: 12.5px; font-weight: 700; background: #f8fafc; color: #0f172a;
@@ -592,23 +511,23 @@
   .roster-banner.show { display: block; }
   .roster-grid {
     overflow-y: auto; display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
     gap: 8px; padding-right: 4px;
   }
   .roster-item {
-    display: flex; align-items: center; gap: 9px;
-    padding: 7px 9px; border-radius: 11px;
-    border: 1.5px solid #e2e8f0; background: #ffffff; cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px 10px; border-radius: 11px;
+    border: 1.5px solid #e2e8f0; border-left: 5px solid var(--club-color, #111827);
+    background: #ffffff; cursor: pointer;
     transition: border-color 0.12s ease, background-color 0.12s ease;
   }
-  .roster-item:hover { border-color: #0f172a; background: #f8fafc; }
-  .roster-item.in-squad { background: #f1f5f9; border-color: #cbd5e1; }
-  .roster-item .avatar-ring { width: 42px; height: 42px; border-width: 2px; flex-shrink: 0; }
-  .roster-item .kit-num { font-size: 14px; }
-  .roster-item .kit-init { font-size: 7.5px; }
+  .roster-item:hover { border-color: #0f172a; border-left-color: var(--club-color, #0f172a); background: #f8fafc; }
+  .roster-item.in-squad { background: #f1f5f9; }
+  .roster-item .kit-wrap { width: 38px; height: 35px; }
+  .roster-item .photo-circle { width: 36px; height: 36px; border-width: 2px; }
   .roster-item-info { min-width: 0; flex: 1; }
-  .roster-item-name { font-size: 12px; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .roster-item-sub { font-size: 10.5px; font-weight: 700; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .roster-item-name { font-size: 13.5px; font-weight: 900; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .roster-item-sub { font-size: 10.5px; font-weight: 700; color: #475569; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .squad-pill {
     font-size: 9.5px; font-weight: 900; padding: 2px 6px; border-radius: 999px;
     background: #111827; color: #ffffff; flex-shrink: 0;
@@ -624,38 +543,32 @@
   }
   .import-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 
-  @media (max-width: 980px) {
+  @media (max-width: 1020px) {
     .board-layout { grid-template-columns: 1fr; }
-    .reserve-list { grid-template-columns: repeat(auto-fill, minmax(136px, 1fr)); }
-    .pitch-stage { min-height: 480px; }
+    .reserve-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px; }
+    .pitch-stage { min-height: 500px; }
   }
   @media (max-width: 640px) {
     .app-shell { padding: 8px 4px 24px; }
     .top-header { padding: 11px; }
     .brand-title { font-size: 18px; }
-    .chaos-pill { margin-left: 0; }
-    .reserve-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .reserve-list { grid-template-columns: 1fr; }
     .pitch-card { padding: 6px 4px; }
-    .pitch-stage { aspect-ratio: 10 / 11.5; min-height: 550px; max-height: 640px; }
-    .player-node { width: clamp(66px, 19vw, 96px); }
-    .player-node .avatar-wrap, .player-node .avatar-ring {
-      width: clamp(44px, 12.6vw, 56px); height: clamp(44px, 12.6vw, 56px);
-    }
-    .player-node .kit-num { font-size: 15px; }
-    .player-node .kit-init { font-size: 8px; }
-    .player-node .label-full { display: none; }
-    .player-node .label-short { display: inline; }
-    .player-node .name-plate {
-      min-width: 0; width: 100%; max-width: 100%; margin-top: 3px;
-      padding: 2px 2.5px; border-left-width: 2.5px; border-radius: 5px;
-    }
-    .player-node .player-name { font-size: clamp(7.8px, 2.25vw, 9.8px); letter-spacing: -0.03em; }
-    .player-node .player-club { font-size: 8.2px; }
-    .player-node .mini-btn { width: 16px; height: 16px; font-size: 8.5px; border-width: 1px; }
-    .player-node.row-5plus { width: clamp(54px, 15.2vw, 76px); }
-    .player-node.row-5plus .avatar-wrap, .player-node.row-5plus .avatar-ring {
-      width: clamp(38px, 10.6vw, 48px); height: clamp(38px, 10.6vw, 48px);
-    }
+    .pitch-stage { aspect-ratio: 10 / 12.2; min-height: 580px; max-height: 670px; }
+    .player-node { width: clamp(78px, 22vw, 108px); }
+    .player-node.row-4 { width: clamp(72px, 20.5vw, 96px); }
+    .player-node.row-5plus { width: clamp(60px, 17vw, 82px); }
+    .player-node .kit-wrap { width: 38px; height: 35px; }
+    .player-node.row-5plus .kit-wrap { width: 32px; height: 30px; }
+    .player-node .name-card { padding: 4px 4px 3px 6px; border-radius: 7px; margin-top: -3px; }
+    .player-node .name-card::before { width: 4px; }
+    .player-node .player-name { font-size: clamp(9px, 2.6vw, 11px); line-height: 1.15; }
+    .player-node .player-name.long-name { font-size: clamp(8.2px, 2.25vw, 10px); }
+    .player-node.row-5plus .player-name { font-size: clamp(7.8px, 2.15vw, 9.5px); }
+    .player-node .player-meta-row { font-size: 8px; gap: 2px; margin-top: 2px; }
+    .player-node .club-dot { width: 5px; height: 5px; }
+    .kit-wrap .lock-btn { top: -3px; left: -9px; width: 16px; height: 16px; font-size: 8px; }
+    .kit-wrap .info-btn { top: -3px; right: -9px; width: 16px; height: 16px; font-size: 8px; }
   }
 </style>
 </head>
@@ -667,15 +580,15 @@
         <div class="brand-mark" aria-hidden="true">カ</div>
         <div>
           <h1 class="brand-title" id="brandTitle">J1 カタカナ選手 シャッフラー</h1>
-          <p class="brand-sub" id="brandSub">2026/27 J1全20クラブ・背番号ありトップ登録選手（外国人＋漢字・カタカナ混在）＆監督</p>
+          <p class="brand-sub" id="brandSub"></p>
         </div>
       </div>
 
       <div class="header-right">
         <div class="filter-switch" id="filterSwitch" role="group" aria-label="対象選手フィルタ">
           <button class="filter-btn active" type="button" data-filter="all" id="btnFilterAll">全員</button>
-          <button class="filter-btn" type="button" data-filter="pure" id="btnFilterPure">純カタカナのみ</button>
-          <button class="filter-btn" type="button" data-filter="mixed" id="btnFilterMixed">漢字＋カタカナ混在</button>
+          <button class="filter-btn" type="button" data-filter="pure" id="btnFilterPure">純カタカナ</button>
+          <button class="filter-btn" type="button" data-filter="mixed" id="btnFilterMixed">漢字＋カタカナ</button>
         </div>
 
         <div class="lang-switch" role="group" aria-label="Language">
@@ -714,11 +627,6 @@
       <button id="openRosterBtn" class="btn btn-sm" type="button">📋 全選手一覧</button>
       <button id="unlockAllBtn" class="btn btn-sm" type="button">🔓 ロック解除</button>
       <button id="openImportBtn" class="btn btn-sm" type="button">📥 リスト編集</button>
-
-      <div class="chaos-pill" id="chaosPill">
-        <span id="lblChaos">実況カオス度</span>
-        <span id="chaosStars" class="chaos-stars">★★★☆☆</span>
-      </div>
     </div>
   </header>
 
@@ -757,37 +665,33 @@
         <svg class="pitch-svg" viewBox="0 0 1000 660" preserveAspectRatio="none" aria-hidden="true">
           <defs>
             <linearGradient id="pitchGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#3a9b4f"/>
-              <stop offset="100%" stop-color="#256f36"/>
+              <stop offset="0%" stop-color="#36954a"/>
+              <stop offset="100%" stop-color="#206530"/>
             </linearGradient>
             <clipPath id="pitchClip">
-              <polygon points="122,22 878,22 982,638 18,638"/>
+              <polygon points="108,18 892,18 986,642 14,642"/>
             </clipPath>
           </defs>
-          <polygon points="118,18 882,18 988,644 12,644" fill="#1b5428"/>
-          <polygon points="122,22 878,22 982,638 18,638" fill="url(#pitchGrad)"/>
-          <g clip-path="url(#pitchClip)" opacity="0.16">
-            <rect x="0" y="22" width="1000" height="62" fill="#ffffff"/>
-            <rect x="0" y="146" width="1000" height="62" fill="#ffffff"/>
-            <rect x="0" y="270" width="1000" height="62" fill="#ffffff"/>
-            <rect x="0" y="394" width="1000" height="62" fill="#ffffff"/>
-            <rect x="0" y="518" width="1000" height="62" fill="#ffffff"/>
+          <polygon points="104,14 896,14 992,648 8,648" fill="#184c24"/>
+          <polygon points="108,18 892,18 986,642 14,642" fill="url(#pitchGrad)"/>
+          <g clip-path="url(#pitchClip)" opacity="0.14">
+            <rect x="0" y="18" width="1000" height="63" fill="#ffffff"/>
+            <rect x="0" y="144" width="1000" height="63" fill="#ffffff"/>
+            <rect x="0" y="270" width="1000" height="63" fill="#ffffff"/>
+            <rect x="0" y="396" width="1000" height="63" fill="#ffffff"/>
+            <rect x="0" y="522" width="1000" height="63" fill="#ffffff"/>
           </g>
-          <g stroke="rgba(255,255,255,0.68)" stroke-width="2.5" fill="none">
-            <polygon points="134,30 866,30 962,628 38,628"/>
-            <line x1="89" y1="312" x2="911" y2="312"/>
+          <g stroke="rgba(255,255,255,0.62)" stroke-width="2.5" fill="none">
+            <polygon points="120,26 880,26 966,632 34,632"/>
+            <line x1="77" y1="312" x2="923" y2="312"/>
             <ellipse cx="500" cy="312" rx="92" ry="52"/>
             <circle cx="500" cy="312" r="4" fill="rgba(255,255,255,0.85)" stroke="none"/>
-            <polygon points="326,30 674,30 692,126 308,126"/>
-            <polygon points="416,30 584,30 592,66 408,66"/>
-            <path d="M 436,126 A 78,34 0 0,0 564,126"/>
-            <polygon points="274,628 726,628 704,504 296,504"/>
-            <polygon points="392,628 608,628 598,582 402,582"/>
-            <path d="M 424,504 A 88,38 0 0,1 576,504"/>
-            <path d="M 132,48 A 18,14 0 0,0 152,30"/>
-            <path d="M 848,30 A 18,14 0 0,0 868,48"/>
-            <path d="M 42,606 A 22,18 0 0,1 66,628"/>
-            <path d="M 934,628 A 22,18 0 0,1 958,606"/>
+            <polygon points="326,26 674,26 692,122 308,122"/>
+            <polygon points="416,26 584,26 592,62 408,62"/>
+            <path d="M 436,122 A 78,34 0 0,0 564,122"/>
+            <polygon points="274,632 726,632 704,508 296,508"/>
+            <polygon points="392,632 608,632 598,586 402,586"/>
+            <path d="M 424,508 A 88,38 0 0,1 576,508"/>
           </g>
         </svg>
         <div class="pitch-players" id="pitchPlayers"></div>
@@ -797,7 +701,7 @@
     <aside class="sidebar-card" id="reserveCard" aria-label="監督とリザーブ">
       <div class="side-head">
         <span id="managerHead">監督（1名）</span>
-        <button class="side-head-btn" id="openManagersBtn" type="button">監督一覧</button>
+        <button class="side-head-btn" id="openManagersBtn" type="button">監督変更</button>
       </div>
       <div id="managerSlot"></div>
 
@@ -809,7 +713,7 @@
     </aside>
   </main>
 
-  <section class="bottom-panel" id="bottomPanel" aria-label="実況診断とシェア">
+  <section class="bottom-panel" id="bottomPanel" aria-label="チーム構成とシェア">
     <div class="diag-box">
       <div class="diag-tags" id="diagTags"></div>
       <p class="diag-comment" id="diagComment"></p>
@@ -822,7 +726,7 @@
   </section>
 
   <div class="hint-line">
-    <span id="hintLeft">💡 2選手クリックで位置入替 / 1選手選択中に「全選手一覧」からベンチ外選手と入替 / 🔒で固定シャッフル。</span>
+    <span id="hintLeft"></span>
     <span id="hintRight"></span>
   </div>
 </div>
@@ -886,8 +790,8 @@
 
 <script>
 const CLUBS = {"kashima": {"name": "鹿島アントラーズ", "short": "鹿島", "en": "Kashima Antlers", "enShort": "Kashima", "color": "#A60B26", "accent": "#1B2A4A", "fg": "#FFFFFF"}, "mito": {"name": "水戸ホーリーホック", "short": "水戸", "en": "Mito HollyHock", "enShort": "Mito", "color": "#004EA2", "accent": "#111827", "fg": "#FFFFFF"}, "urawa": {"name": "浦和レッズ", "short": "浦和", "en": "Urawa Reds", "enShort": "Urawa", "color": "#E6002D", "accent": "#111827", "fg": "#FFFFFF"}, "chiba": {"name": "ジェフユナイテッド千葉", "short": "千葉", "en": "JEF United Chiba", "enShort": "Chiba", "color": "#F5D000", "accent": "#008542", "fg": "#111827"}, "kashiwa": {"name": "柏レイソル", "short": "柏", "en": "Kashiwa Reysol", "enShort": "Kashiwa", "color": "#FFD400", "accent": "#111827", "fg": "#111827"}, "fctokyo": {"name": "FC東京", "short": "FC東京", "en": "FC Tokyo", "enShort": "FC Tokyo", "color": "#0033A0", "accent": "#E60012", "fg": "#FFFFFF"}, "verdy": {"name": "東京ヴェルディ", "short": "東京V", "en": "Tokyo Verdy", "enShort": "Tokyo V", "color": "#00693E", "accent": "#D4AF37", "fg": "#FFFFFF"}, "machida": {"name": "FC町田ゼルビア", "short": "町田", "en": "FC Machida Zelvia", "enShort": "Machida", "color": "#005BAC", "accent": "#D4AF37", "fg": "#FFFFFF"}, "kawasaki": {"name": "川崎フロンターレ", "short": "川崎F", "en": "Kawasaki Frontale", "enShort": "Kawasaki", "color": "#00A0E9", "accent": "#111827", "fg": "#FFFFFF"}, "marinos": {"name": "横浜F・マリノス", "short": "横浜FM", "en": "Yokohama F. Marinos", "enShort": "Marinos", "color": "#004098", "accent": "#E60012", "fg": "#FFFFFF"}, "shimizu": {"name": "清水エスパルス", "short": "清水", "en": "Shimizu S-Pulse", "enShort": "Shimizu", "color": "#F37021", "accent": "#002B5C", "fg": "#FFFFFF"}, "nagoya": {"name": "名古屋グランパス", "short": "名古屋", "en": "Nagoya Grampus", "enShort": "Nagoya", "color": "#D70C18", "accent": "#F39800", "fg": "#FFFFFF"}, "kyoto": {"name": "京都サンガF.C.", "short": "京都", "en": "Kyoto Sanga F.C.", "enShort": "Kyoto", "color": "#5B1F82", "accent": "#111827", "fg": "#FFFFFF"}, "gamba": {"name": "ガンバ大阪", "short": "G大阪", "en": "Gamba Osaka", "enShort": "G-Osaka", "color": "#003F98", "accent": "#111827", "fg": "#FFFFFF"}, "cerezo": {"name": "セレッソ大阪", "short": "C大阪", "en": "Cerezo Osaka", "enShort": "C-Osaka", "color": "#E6006E", "accent": "#0A1A3F", "fg": "#FFFFFF"}, "kobe": {"name": "ヴィッセル神戸", "short": "神戸", "en": "Vissel Kobe", "enShort": "Kobe", "color": "#9B002E", "accent": "#111827", "fg": "#FFFFFF"}, "okayama": {"name": "ファジアーノ岡山", "short": "岡山", "en": "Fagiano Okayama", "enShort": "Okayama", "color": "#9E1B32", "accent": "#1B2A4A", "fg": "#FFFFFF"}, "hiroshima": {"name": "サンフレッチェ広島", "short": "広島", "en": "Sanfrecce Hiroshima", "enShort": "Hiroshima", "color": "#512D6D", "accent": "#C4A000", "fg": "#FFFFFF"}, "fukuoka": {"name": "アビスパ福岡", "short": "福岡", "en": "Avispa Fukuoka", "enShort": "Fukuoka", "color": "#13294B", "accent": "#9CA3AF", "fg": "#FFFFFF"}, "nagasaki": {"name": "V・ファーレン長崎", "short": "長崎", "en": "V-Varen Nagasaki", "enShort": "Nagasaki", "color": "#005BAC", "accent": "#F37021", "fg": "#FFFFFF"}};
-const DEFAULT_MANAGERS = [{"id": "M01", "club": "kashiwa", "name": "リカルド ロドリゲス", "short": "R.ロドリゲス", "en": "Ricardo Rodriguez", "initials": "RR", "nat": "スペイン", "natEn": "Spain", "photo": ""}, {"id": "M02", "club": "marinos", "name": "スティーブ コリカ", "short": "S.コリカ", "en": "Steve Corica", "initials": "SC", "nat": "オーストラリア", "natEn": "Australia", "photo": ""}, {"id": "M03", "club": "nagoya", "name": "ミハイロ ペトロヴィッチ", "short": "ペトロヴィッチ", "en": "Mihailo Petrovic", "initials": "MP", "nat": "オーストリア", "natEn": "Austria", "photo": ""}, {"id": "M04", "club": "kyoto", "name": "ランコ ポポヴィッチ", "short": "ポポヴィッチ", "en": "Ranko Popovic", "initials": "RP", "nat": "セルビア", "natEn": "Serbia", "photo": ""}, {"id": "M05", "club": "cerezo", "name": "パブロ マチン", "short": "P.マチン", "en": "Pablo Machin", "initials": "PM", "nat": "スペイン", "natEn": "Spain", "photo": ""}, {"id": "M06", "club": "kobe", "name": "ミヒャエル スキッベ", "short": "スキッベ", "en": "Michael Skibbe", "initials": "MS", "nat": "ドイツ", "natEn": "Germany", "photo": ""}, {"id": "M07", "club": "hiroshima", "name": "バルトシュ ガウル", "short": "B.ガウル", "en": "Bartosz Gaul", "initials": "BG", "nat": "ドイツ", "natEn": "Germany", "photo": ""}];
-const DEFAULT_PLAYERS = [{"id": "P001", "club": "kashima", "num": 3, "name": "キム テヒョン", "short": "キム テヒョン", "en": "Kim Tae-hyeon", "pos": "DF", "initials": "KT", "type": "pure", "photo": ""}, {"id": "P002", "club": "kashima", "num": 35, "name": "元砂 晏翔仁 ウデンバ", "short": "元砂ウデンバ", "en": "Anthony Udemba Motosuna", "pos": "DF", "initials": "MU", "type": "mixed", "photo": ""}, {"id": "P003", "club": "kashima", "num": 8, "name": "マテウス ブエノ", "short": "M.ブエノ", "en": "Matheus Bueno", "pos": "MF", "initials": "MB", "type": "pure", "photo": ""}, {"id": "P004", "club": "kashima", "num": 9, "name": "レオ セアラ", "short": "レオ セアラ", "en": "Leo Ceara", "pos": "FW", "initials": "LC", "type": "pure", "photo": ""}, {"id": "P005", "club": "kashima", "num": 17, "name": "エウベル", "short": "エウベル", "en": "Elber", "pos": "FW", "initials": "EL", "type": "pure", "photo": ""}, {"id": "P006", "club": "kashima", "num": 18, "name": "ヤン マテウス", "short": "ヤン.M", "en": "Yan Matheus", "pos": "FW", "initials": "YM", "type": "pure", "photo": ""}, {"id": "P007", "club": "kashima", "num": 77, "name": "チャヴリッチ", "short": "チャヴリッチ", "en": "Aleksandar Cavric", "pos": "FW", "initials": "AC", "type": "pure", "photo": ""}, {"id": "P008", "club": "mito", "num": 27, "name": "ヤクブ スウォビィク", "short": "スウォビィク", "en": "Jakub Slowik", "pos": "GK", "initials": "JS", "type": "pure", "photo": ""}, {"id": "P009", "club": "mito", "num": 77, "name": "早川 ウワブライト", "short": "早川ウワブライト", "en": "Uwa Bright Hayakawa", "pos": "GK", "initials": "UH", "type": "mixed", "photo": ""}, {"id": "P010", "club": "mito", "num": 2, "name": "フォファナ マリック", "short": "フォファナ.M", "en": "Malick Fofana", "pos": "DF", "initials": "MF", "type": "pure", "photo": ""}, {"id": "P011", "club": "mito", "num": 38, "name": "ウーゴ", "short": "ウーゴ", "en": "Hugo", "pos": "MF", "initials": "HG", "type": "pure", "photo": ""}, {"id": "P012", "club": "mito", "num": 33, "name": "パトリッキ", "short": "パトリッキ", "en": "Patric", "pos": "FW", "initials": "PT", "type": "pure", "photo": ""}, {"id": "P013", "club": "urawa", "num": 3, "name": "ダニーロ ボザ", "short": "D.ボザ", "en": "Danilo Boza", "pos": "DF", "initials": "DB", "type": "pure", "photo": ""}, {"id": "P014", "club": "urawa", "num": 10, "name": "マテウス サヴィオ", "short": "M.サヴィオ", "en": "Matheus Savio", "pos": "MF", "initials": "MS", "type": "pure", "photo": ""}, {"id": "P015", "club": "urawa", "num": 11, "name": "サミュエル グスタフソン", "short": "グスタフソン", "en": "Samuel Gustafson", "pos": "MF", "initials": "SG", "type": "pure", "photo": ""}, {"id": "P016", "club": "urawa", "num": 40, "name": "ルカ ディドゥリカ", "short": "L.ディドゥリカ", "en": "Luka Didulica", "pos": "MF", "initials": "LD", "type": "pure", "photo": ""}, {"id": "P017", "club": "urawa", "num": 45, "name": "オナイウ 阿道", "short": "オナイウ阿道", "en": "Ado Onaiwu", "pos": "FW", "initials": "AO", "type": "mixed", "photo": ""}, {"id": "P018", "club": "chiba", "num": 19, "name": "ホセ スアレス", "short": "H.スアレス", "en": "Jose Suarez", "pos": "GK", "initials": "JS", "type": "pure", "photo": ""}, {"id": "P019", "club": "chiba", "num": 2, "name": "ンドカ ボニフェイス", "short": "ンドカ.B", "en": "Boniface Nduka", "pos": "DF", "initials": "BN", "type": "pure", "photo": ""}, {"id": "P020", "club": "chiba", "num": 66, "name": "ダニエル ホール", "short": "D.ホール", "en": "Daniel Hall", "pos": "DF", "initials": "DH", "type": "pure", "photo": ""}, {"id": "P021", "club": "chiba", "num": 6, "name": "エドゥアルド", "short": "エドゥアルド", "en": "Eduardo", "pos": "MF", "initials": "ED", "type": "pure", "photo": ""}, {"id": "P022", "club": "chiba", "num": 25, "name": "マテウス インディオ", "short": "M.インディオ", "en": "Matheus Indio", "pos": "MF", "initials": "MI", "type": "pure", "photo": ""}, {"id": "P023", "club": "chiba", "num": 42, "name": "イサカ ゼイン", "short": "イサカ ゼイン", "en": "Zain Issaka", "pos": "MF", "initials": "ZI", "type": "pure", "photo": ""}, {"id": "P024", "club": "chiba", "num": 45, "name": "ホシャ", "short": "ホシャ", "en": "Rocha", "pos": "MF", "initials": "RC", "type": "pure", "photo": ""}, {"id": "P025", "club": "chiba", "num": 99, "name": "エリソン", "short": "エリソン", "en": "Erison", "pos": "FW", "initials": "ER", "type": "pure", "photo": ""}, {"id": "P026", "club": "fctokyo", "num": 81, "name": "キム スンギュ", "short": "キム スンギュ", "en": "Kim Seung-gyu", "pos": "GK", "initials": "KS", "type": "pure", "photo": ""}, {"id": "P027", "club": "fctokyo", "num": 6, "name": "バングーナガンデ 佳史扶", "short": "バングーナガンデ", "en": "Kashif Bangnagande", "pos": "DF", "initials": "KB", "type": "mixed", "photo": ""}, {"id": "P028", "club": "fctokyo", "num": 24, "name": "アレクサンダー ショルツ", "short": "A.ショルツ", "en": "Alexander Scholz", "pos": "DF", "initials": "AS", "type": "pure", "photo": ""}, {"id": "P029", "club": "fctokyo", "num": 17, "name": "ニコライ ヴァリス", "short": "N.ヴァリス", "en": "Nicolai Vallys", "pos": "MF", "initials": "NV", "type": "pure", "photo": ""}, {"id": "P030", "club": "fctokyo", "num": 9, "name": "マルセロ ヒアン", "short": "M.ヒアン", "en": "Marcelo Ryan", "pos": "FW", "initials": "MR", "type": "pure", "photo": ""}, {"id": "P031", "club": "fctokyo", "num": 55, "name": "尾谷 ディヴァインチネドゥ", "short": "尾谷ディヴァイン", "en": "Divine Chinedu Otani", "pos": "FW", "initials": "DO", "type": "mixed", "photo": ""}, {"id": "P032", "club": "fctokyo", "num": 99, "name": "ダニ ゴメス", "short": "ダニ ゴメス", "en": "Dani Gomez", "pos": "FW", "initials": "DG", "type": "pure", "photo": ""}, {"id": "P033", "club": "verdy", "num": 1, "name": "マテウス", "short": "マテウス", "en": "Matheus", "pos": "GK", "initials": "MT", "type": "pure", "photo": ""}, {"id": "P034", "club": "verdy", "num": 50, "name": "カマラ シェック セザール", "short": "カマラ.C", "en": "Cheick Cesar Camara", "pos": "DF", "initials": "CC", "type": "pure", "photo": ""}, {"id": "P035", "club": "verdy", "num": 96, "name": "チョ ユミン", "short": "チョ ユミン", "en": "Cho Yu-min", "pos": "DF", "initials": "CY", "type": "pure", "photo": ""}, {"id": "P036", "club": "verdy", "num": 17, "name": "キム ヒョンウ", "short": "キム ヒョンウ", "en": "Kim Hyeon-woo", "pos": "FW", "initials": "KH", "type": "pure", "photo": ""}, {"id": "P037", "club": "machida", "num": 66, "name": "コッホ アキ", "short": "コッホ アキ", "en": "Aki Koch", "pos": "GK", "initials": "AK", "type": "pure", "photo": ""}, {"id": "P038", "club": "machida", "num": 89, "name": "ニコラス", "short": "ニコラス", "en": "Nicolas", "pos": "GK", "initials": "NC", "type": "pure", "photo": ""}, {"id": "P039", "club": "machida", "num": 2, "name": "トーマス アウエヤン", "short": "T.アウエヤン", "en": "Thomas Ouwejan", "pos": "DF", "initials": "TO", "type": "pure", "photo": ""}, {"id": "P040", "club": "machida", "num": 4, "name": "菊池 ダビド 流帆", "short": "菊池ダビド", "en": "David Ryuho Kikuchi", "pos": "DF", "initials": "DK", "type": "mixed", "photo": ""}, {"id": "P041", "club": "machida", "num": 5, "name": "ドレシェヴィッチ", "short": "ドレシェヴィッチ", "en": "Ibrahim Dresevic", "pos": "DF", "initials": "ID", "type": "pure", "photo": ""}, {"id": "P042", "club": "machida", "num": 6, "name": "望月 ヘンリー海輝", "short": "望月ヘンリー", "en": "Henry Heroki Mochizuki", "pos": "DF", "initials": "HM", "type": "mixed", "photo": ""}, {"id": "P043", "club": "machida", "num": 24, "name": "キム ミンテ", "short": "キム ミンテ", "en": "Kim Min-tae", "pos": "DF", "initials": "KM", "type": "pure", "photo": ""}, {"id": "P044", "club": "machida", "num": 79, "name": "三國 ケースマン エブス", "short": "三國ケースマン", "en": "Keesman Ebuzu Mikuni", "pos": "DF", "initials": "KM", "type": "mixed", "photo": ""}, {"id": "P045", "club": "machida", "num": 28, "name": "チャ ジェフン", "short": "チャ ジェフン", "en": "Cha Je-hoon", "pos": "MF", "initials": "CJ", "type": "pure", "photo": ""}, {"id": "P046", "club": "machida", "num": 31, "name": "ネタ ラヴィ", "short": "ネタ ラヴィ", "en": "Neta Lavi", "pos": "MF", "initials": "NL", "type": "pure", "photo": ""}, {"id": "P047", "club": "machida", "num": 60, "name": "真也加 チュイ 大夢", "short": "真也加チュイ", "en": "Chuy Hiromu Mayaka", "pos": "MF", "initials": "CM", "type": "mixed", "photo": ""}, {"id": "P048", "club": "machida", "num": 15, "name": "ミッチェル デューク", "short": "M.デューク", "en": "Mitchell Duke", "pos": "FW", "initials": "MD", "type": "pure", "photo": ""}, {"id": "P049", "club": "machida", "num": 99, "name": "テテ イェンギ", "short": "T.イェンギ", "en": "Tete Yengi", "pos": "FW", "initials": "TY", "type": "pure", "photo": ""}, {"id": "P050", "club": "kawasaki", "num": 33, "name": "イ クンヒョン", "short": "イ クンヒョン", "en": "Lee Geun-hyeong", "pos": "GK", "initials": "LG", "type": "pure", "photo": ""}, {"id": "P051", "club": "kawasaki", "num": 49, "name": "スベンド ブローダーセン", "short": "ブローダーセン", "en": "Svend Brodersen", "pos": "GK", "initials": "SB", "type": "pure", "photo": ""}, {"id": "P052", "club": "kawasaki", "num": 4, "name": "ペドロ ホマーノ", "short": "P.ホマーノ", "en": "Pedro Romano", "pos": "DF", "initials": "PR", "type": "pure", "photo": ""}, {"id": "P053", "club": "kawasaki", "num": 22, "name": "フィリップ ウレモヴィッチ", "short": "ウレモヴィッチ", "en": "Filip Uremovic", "pos": "DF", "initials": "FU", "type": "pure", "photo": ""}, {"id": "P054", "club": "kawasaki", "num": 9, "name": "ラザル ロマニッチ", "short": "ロマニッチ", "en": "Lazar Romanic", "pos": "FW", "initials": "LR", "type": "pure", "photo": ""}, {"id": "P055", "club": "kawasaki", "num": 23, "name": "マルシーニョ", "short": "マルシーニョ", "en": "Marcinho", "pos": "FW", "initials": "MC", "type": "pure", "photo": ""}, {"id": "P056", "club": "kawasaki", "num": 93, "name": "カイキ ケイロス", "short": "K.ケイロス", "en": "Kaique Queiroz", "pos": "FW", "initials": "KQ", "type": "pure", "photo": ""}, {"id": "P057", "club": "kawasaki", "num": 97, "name": "デリキ ラセルダ", "short": "D.ラセルダ", "en": "Derik Lacerda", "pos": "FW", "initials": "DL", "type": "pure", "photo": ""}, {"id": "P058", "club": "marinos", "num": 36, "name": "ルベン ブランコ", "short": "R.ブランコ", "en": "Ruben Blanco", "pos": "GK", "initials": "RB", "type": "pure", "photo": ""}, {"id": "P059", "club": "marinos", "num": 17, "name": "ジェイソン キニョーネス", "short": "キニョーネス", "en": "Jeison Quinones", "pos": "DF", "initials": "JQ", "type": "pure", "photo": ""}, {"id": "P060", "club": "marinos", "num": 44, "name": "トーマス デン", "short": "トーマス デン", "en": "Thomas Deng", "pos": "DF", "initials": "TD", "type": "pure", "photo": ""}, {"id": "P061", "club": "marinos", "num": 11, "name": "ジョルディ クルークス", "short": "J.クルークス", "en": "Jordy Croux", "pos": "MF", "initials": "JC", "type": "pure", "photo": ""}, {"id": "P062", "club": "marinos", "num": 18, "name": "オナイウ 情滋", "short": "オナイウ情滋", "en": "George Onaiwu", "pos": "FW", "initials": "GO", "type": "mixed", "photo": ""}, {"id": "P063", "club": "marinos", "num": 19, "name": "テヴィス", "short": "テヴィス", "en": "Tevis", "pos": "FW", "initials": "TV", "type": "pure", "photo": ""}, {"id": "P064", "club": "marinos", "num": 26, "name": "ディーン デイビッド", "short": "D.デイビッド", "en": "Dean David", "pos": "FW", "initials": "DD", "type": "pure", "photo": ""}, {"id": "P065", "club": "marinos", "num": 30, "name": "ユーリ アラウージョ", "short": "Y.アラウージョ", "en": "Yuri Araujo", "pos": "FW", "initials": "YA", "type": "pure", "photo": ""}, {"id": "P066", "club": "shimizu", "num": 14, "name": "パク スンウク", "short": "パク スンウク", "en": "Park Seung-wook", "pos": "DF", "initials": "PS", "type": "pure", "photo": ""}, {"id": "P067", "club": "shimizu", "num": 20, "name": "オム ジュヨン", "short": "オム ジュヨン", "en": "Eom Ju-young", "pos": "DF", "initials": "EJ", "type": "pure", "photo": ""}, {"id": "P068", "club": "shimizu", "num": 25, "name": "マテウス ブルネッティ", "short": "M.ブルネッティ", "en": "Mateus Brunetti", "pos": "DF", "initials": "MB", "type": "pure", "photo": ""}, {"id": "P069", "club": "shimizu", "num": 51, "name": "住吉 ジェラニレショーン", "short": "住吉ジェラニ", "en": "Jelani Reshaun Sumiyoshi", "pos": "DF", "initials": "JS", "type": "mixed", "photo": ""}, {"id": "P070", "club": "shimizu", "num": 2, "name": "ディエギーニョ", "short": "ディエギーニョ", "en": "Dieguinho", "pos": "MF", "initials": "DG", "type": "pure", "photo": ""}, {"id": "P071", "club": "shimizu", "num": 6, "name": "ウォン ドゥジェ", "short": "ウォン ドゥジェ", "en": "Won Du-jae", "pos": "MF", "initials": "WD", "type": "pure", "photo": ""}, {"id": "P072", "club": "shimizu", "num": 7, "name": "カピシャーバ", "short": "カピシャーバ", "en": "Capixaba", "pos": "MF", "initials": "CP", "type": "pure", "photo": ""}, {"id": "P073", "club": "shimizu", "num": 9, "name": "オ セフン", "short": "オ セフン", "en": "Oh Se-hun", "pos": "FW", "initials": "OS", "type": "pure", "photo": ""}, {"id": "P074", "club": "shimizu", "num": 13, "name": "ジャーメイン 良", "short": "ジャーメイン良", "en": "Ryo Germain", "pos": "FW", "initials": "RG", "type": "mixed", "photo": ""}, {"id": "P075", "club": "nagoya", "num": 1, "name": "シュミット ダニエル", "short": "シュミット.D", "en": "Daniel Schmidt", "pos": "GK", "initials": "DS", "type": "pure", "photo": ""}, {"id": "P076", "club": "nagoya", "num": 35, "name": "ピサノ アレックス幸冬堀尾", "short": "ピサノ.A", "en": "Alex Pisano", "pos": "GK", "initials": "AP", "type": "mixed", "photo": ""}, {"id": "P077", "club": "nagoya", "num": 45, "name": "オディケ チソン太地", "short": "オディケ太地", "en": "Chison Taichi Odike", "pos": "DF", "initials": "CO", "type": "mixed", "photo": ""}, {"id": "P078", "club": "nagoya", "num": 10, "name": "マテウス カストロ", "short": "M.カストロ", "en": "Mateus Castro", "pos": "FW", "initials": "MC", "type": "pure", "photo": ""}, {"id": "P079", "club": "nagoya", "num": 25, "name": "マルクス ヴィニシウス", "short": "M.ヴィニシウス", "en": "Marcus Vinicius", "pos": "FW", "initials": "MV", "type": "pure", "photo": ""}, {"id": "P080", "club": "kyoto", "num": 36, "name": "ファンティーニ 燦", "short": "ファンティーニ燦", "en": "Akira Fantini", "pos": "GK", "initials": "AF", "type": "mixed", "photo": ""}, {"id": "P081", "club": "kyoto", "num": 90, "name": "ハウス", "short": "ハウス", "en": "Raus", "pos": "GK", "initials": "RS", "type": "pure", "photo": ""}, {"id": "P082", "club": "kyoto", "num": 5, "name": "アピアタウィア 久", "short": "アピアタウィア久", "en": "Hisashi Appiah Tawiah", "pos": "DF", "initials": "HA", "type": "mixed", "photo": ""}, {"id": "P083", "club": "kyoto", "num": 34, "name": "エンリケ トレヴィザン", "short": "H.トレヴィザン", "en": "Henrique Trevisan", "pos": "DF", "initials": "HT", "type": "pure", "photo": ""}, {"id": "P084", "club": "kyoto", "num": 43, "name": "ウェベルトン", "short": "ウェベルトン", "en": "Weverton", "pos": "DF", "initials": "WV", "type": "pure", "photo": ""}, {"id": "P085", "club": "kyoto", "num": 6, "name": "ジョアン ペドロ", "short": "J.ペドロ", "en": "Joao Pedro", "pos": "MF", "initials": "JP", "type": "pure", "photo": ""}, {"id": "P086", "club": "kyoto", "num": 14, "name": "チアゴ", "short": "チアゴ", "en": "Thiago", "pos": "MF", "initials": "TH", "type": "pure", "photo": ""}, {"id": "P087", "club": "kyoto", "num": 9, "name": "ラファエル エリアス", "short": "R.エリアス", "en": "Rafael Elias", "pos": "FW", "initials": "RE", "type": "pure", "photo": ""}, {"id": "P088", "club": "kyoto", "num": 11, "name": "マルコ トゥーリオ", "short": "M.トゥーリオ", "en": "Marco Tulio", "pos": "FW", "initials": "MT", "type": "pure", "photo": ""}, {"id": "P089", "club": "kyoto", "num": 17, "name": "アレックス ソウザ", "short": "A.ソウザ", "en": "Alex Souza", "pos": "FW", "initials": "AS", "type": "pure", "photo": ""}, {"id": "P090", "club": "kyoto", "num": 19, "name": "デイビッジ シルバ", "short": "D.シルバ", "en": "Deivid Silva", "pos": "FW", "initials": "DS", "type": "pure", "photo": ""}, {"id": "P091", "club": "kyoto", "num": 38, "name": "エベルトン マセイオ", "short": "E.マセイオ", "en": "Everton Maceio", "pos": "FW", "initials": "EM", "type": "pure", "photo": ""}, {"id": "P092", "club": "gamba", "num": 25, "name": "アリ カマラ", "short": "アリ カマラ", "en": "Ali Camara", "pos": "DF", "initials": "AC", "type": "pure", "photo": ""}, {"id": "P093", "club": "gamba", "num": 20, "name": "イーライ アダムス", "short": "E.アダムス", "en": "Eli Adams", "pos": "MF", "initials": "EA", "type": "pure", "photo": ""}, {"id": "P094", "club": "gamba", "num": 78, "name": "フアンペ", "short": "フアンペ", "en": "Juanpe", "pos": "MF", "initials": "JP", "type": "pure", "photo": ""}, {"id": "P095", "club": "gamba", "num": 11, "name": "イッサム ジェバリ", "short": "I.ジェバリ", "en": "Issam Jebali", "pos": "FW", "initials": "IJ", "type": "pure", "photo": ""}, {"id": "P096", "club": "gamba", "num": 23, "name": "デニス ヒュメット", "short": "D.ヒュメット", "en": "Deniz Hummet", "pos": "FW", "initials": "DH", "type": "pure", "photo": ""}, {"id": "P097", "club": "gamba", "num": 97, "name": "ウェルトン", "short": "ウェルトン", "en": "Welton", "pos": "FW", "initials": "WL", "type": "pure", "photo": ""}, {"id": "P098", "club": "cerezo", "num": 46, "name": "イシボウ 拳", "short": "イシボウ拳", "en": "Ken Ishibou", "pos": "GK", "initials": "KI", "type": "mixed", "photo": ""}, {"id": "P099", "club": "cerezo", "num": 15, "name": "ハビ エルナンデス", "short": "J.エルナンデス", "en": "Javi Hernandez", "pos": "DF", "initials": "JH", "type": "pure", "photo": ""}, {"id": "P100", "club": "cerezo", "num": 27, "name": "ディオン クールズ", "short": "D.クールズ", "en": "Dion Cools", "pos": "DF", "initials": "DC", "type": "pure", "photo": ""}, {"id": "P101", "club": "cerezo", "num": 43, "name": "エゼモクェ チメヅェ海", "short": "エゼモクェ海", "en": "Chimeze Kai Ezemokwe", "pos": "DF", "initials": "CE", "type": "mixed", "photo": ""}, {"id": "P102", "club": "cerezo", "num": 97, "name": "鷹啄 トラビス", "short": "鷹啄トラビス", "en": "Travis Takahata", "pos": "DF", "initials": "TT", "type": "mixed", "photo": ""}, {"id": "P103", "club": "cerezo", "num": 36, "name": "ジャクソン アーバイン", "short": "J.アーバイン", "en": "Jackson Irvine", "pos": "MF", "initials": "JI", "type": "pure", "photo": ""}, {"id": "P104", "club": "cerezo", "num": 77, "name": "ルーカス フェルナンデス", "short": "L.フェルナンデス", "en": "Lucas Fernandes", "pos": "MF", "initials": "LF", "type": "pure", "photo": ""}, {"id": "P105", "club": "cerezo", "num": 9, "name": "櫻川 ソロモン", "short": "櫻川ソロモン", "en": "Solomon Sakuragawa", "pos": "FW", "initials": "SS", "type": "mixed", "photo": ""}, {"id": "P106", "club": "cerezo", "num": 11, "name": "チアゴ アンドラーデ", "short": "T.アンドラーデ", "en": "Thiago Andrade", "pos": "FW", "initials": "TA", "type": "pure", "photo": ""}, {"id": "P107", "club": "cerezo", "num": 19, "name": "パブロ サバック", "short": "P.サバック", "en": "Pablo Sabbag", "pos": "FW", "initials": "PS", "type": "pure", "photo": ""}, {"id": "P108", "club": "kobe", "num": 32, "name": "ウボング リチャード マンデー", "short": "ウボング.R", "en": "Richard Monday Ubong", "pos": "GK", "initials": "RU", "type": "pure", "photo": ""}, {"id": "P109", "club": "kobe", "num": 3, "name": "マテウス トゥーレル", "short": "M.トゥーレル", "en": "Matheus Thuler", "pos": "DF", "initials": "MT", "type": "pure", "photo": ""}, {"id": "P110", "club": "kobe", "num": 15, "name": "ジエゴ", "short": "ジエゴ", "en": "Diego", "pos": "DF", "initials": "DG", "type": "pure", "photo": ""}, {"id": "P111", "club": "kobe", "num": 16, "name": "カエターノ", "short": "カエターノ", "en": "Caetano", "pos": "DF", "initials": "CT", "type": "pure", "photo": ""}, {"id": "P112", "club": "kobe", "num": 42, "name": "本間 ジャスティン", "short": "本間ジャスティン", "en": "Justin Homma", "pos": "DF", "initials": "JH", "type": "mixed", "photo": ""}, {"id": "P113", "club": "kobe", "num": 9, "name": "アンデルソン ロペス", "short": "A.ロペス", "en": "Anderson Lopes", "pos": "FW", "initials": "AL", "type": "pure", "photo": ""}, {"id": "P114", "club": "kobe", "num": 26, "name": "ジェアン パトリッキ", "short": "J.パトリッキ", "en": "Jean Patric", "pos": "FW", "initials": "JP", "type": "pure", "photo": ""}, {"id": "P115", "club": "kobe", "num": 45, "name": "相澤 デイビッド", "short": "相澤デイビッド", "en": "David Aizawa", "pos": "FW", "initials": "DA", "type": "mixed", "photo": ""}, {"id": "P116", "club": "kobe", "num": 94, "name": "エリキ", "short": "エリキ", "en": "Erik", "pos": "FW", "initials": "EK", "type": "pure", "photo": ""}, {"id": "P117", "club": "okayama", "num": 1, "name": "レナート モーザー", "short": "R.モーザー", "en": "Lennart Moser", "pos": "GK", "initials": "LM", "type": "pure", "photo": ""}, {"id": "P118", "club": "okayama", "num": 23, "name": "ケヴィン シルバ", "short": "K.シルバ", "en": "Kevin Silva", "pos": "GK", "initials": "KS", "type": "pure", "photo": ""}, {"id": "P119", "club": "okayama", "num": 79, "name": "ブラウン ノア 賢信", "short": "ブラウンノア", "en": "Noah Kenshin Browne", "pos": "MF", "initials": "NB", "type": "mixed", "photo": ""}, {"id": "P120", "club": "okayama", "num": 80, "name": "オベルダン", "short": "オベルダン", "en": "Oberdan", "pos": "MF", "initials": "OB", "type": "pure", "photo": ""}, {"id": "P121", "club": "okayama", "num": 9, "name": "レオ ガウショ", "short": "レオ ガウショ", "en": "Leo Gaucho", "pos": "FW", "initials": "LG", "type": "pure", "photo": ""}, {"id": "P122", "club": "okayama", "num": 10, "name": "ナ サンホ", "short": "ナ サンホ", "en": "Na Sang-ho", "pos": "FW", "initials": "NS", "type": "pure", "photo": ""}, {"id": "P123", "club": "okayama", "num": 99, "name": "ルカオ", "short": "ルカオ", "en": "Lucao", "pos": "FW", "initials": "LC", "type": "pure", "photo": ""}, {"id": "P124", "club": "hiroshima", "num": 37, "name": "キム ジュソン", "short": "キム ジュソン", "en": "Kim Ju-sung", "pos": "DF", "initials": "KJ", "type": "pure", "photo": ""}, {"id": "P125", "club": "hiroshima", "num": 9, "name": "クシニ イェンギ", "short": "K.イェンギ", "en": "Kusini Yengi", "pos": "FW", "initials": "KY", "type": "pure", "photo": ""}, {"id": "P126", "club": "hiroshima", "num": 22, "name": "セバスティアン アレー", "short": "S.アレー", "en": "Sebastien Haller", "pos": "FW", "initials": "SH", "type": "pure", "photo": ""}, {"id": "P127", "club": "fukuoka", "num": 99, "name": "オビ パウエル オビンナ", "short": "オビ パウエル", "en": "Powell Obinna Obi", "pos": "GK", "initials": "PO", "type": "pure", "photo": ""}, {"id": "P128", "club": "fukuoka", "num": 20, "name": "三國 ケネディエブス", "short": "三國ケネディ", "en": "KennedyEgbus Mikuni", "pos": "DF", "initials": "KM", "type": "mixed", "photo": ""}, {"id": "P129", "club": "fukuoka", "num": 21, "name": "オリオール ロメウ", "short": "O.ロメウ", "en": "Oriol Romeu", "pos": "MF", "initials": "OR", "type": "pure", "photo": ""}, {"id": "P130", "club": "fukuoka", "num": 9, "name": "ウェリック ポポ", "short": "W.ポポ", "en": "Werik Popo", "pos": "FW", "initials": "WP", "type": "pure", "photo": ""}, {"id": "P131", "club": "fukuoka", "num": 32, "name": "サニブラウン ハナン", "short": "サニブラウン.H", "en": "Hanan Sani Brown", "pos": "FW", "initials": "HS", "type": "pure", "photo": ""}, {"id": "P132", "club": "nagasaki", "num": 30, "name": "ルカ ラドティッチ", "short": "ラドティッチ", "en": "Luka Radotic", "pos": "GK", "initials": "LR", "type": "pure", "photo": ""}, {"id": "P133", "club": "nagasaki", "num": 4, "name": "エドゥアルド", "short": "エドゥアルド", "en": "Eduardo", "pos": "DF", "initials": "ED", "type": "pure", "photo": ""}, {"id": "P134", "club": "nagasaki", "num": 45, "name": "ノ ヒョンジュン", "short": "ノ ヒョンジュン", "en": "Noh Hyeon-jun", "pos": "DF", "initials": "NH", "type": "pure", "photo": ""}, {"id": "P135", "club": "nagasaki", "num": 10, "name": "マテウス ジェズス", "short": "M.ジェズス", "en": "Matheus Jesus", "pos": "MF", "initials": "MJ", "type": "pure", "photo": ""}, {"id": "P136", "club": "nagasaki", "num": 16, "name": "エメルソン", "short": "エメルソン", "en": "Emerson", "pos": "MF", "initials": "EM", "type": "pure", "photo": ""}, {"id": "P137", "club": "nagasaki", "num": 21, "name": "ディエゴ ピトゥカ", "short": "D.ピトゥカ", "en": "Diego Pituca", "pos": "MF", "initials": "DP", "type": "pure", "photo": ""}, {"id": "P138", "club": "nagasaki", "num": 46, "name": "チェ ヘソク", "short": "チェ ヘソク", "en": "Choi Hae-seok", "pos": "MF", "initials": "CH", "type": "pure", "photo": ""}, {"id": "P139", "club": "nagasaki", "num": 9, "name": "チアゴ サンタナ", "short": "T.サンタナ", "en": "Thiago Santana", "pos": "FW", "initials": "TS", "type": "pure", "photo": ""}, {"id": "P140", "club": "nagasaki", "num": 11, "name": "ノーマン キャンベル", "short": "N.キャンベル", "en": "Norman Campbell", "pos": "FW", "initials": "NC", "type": "pure", "photo": ""}, {"id": "P141", "club": "nagasaki", "num": 99, "name": "ジョナタン ジュニオール", "short": "J.ジュニオール", "en": "Jonatan Junior", "pos": "FW", "initials": "JJ", "type": "pure", "photo": ""}];
+const DEFAULT_MANAGERS = [{"id": "M01", "club": "kashiwa", "name": "リカルド ロドリゲス", "short": "R.ロドリゲス", "en": "Ricardo Rodriguez", "nat": "スペイン", "natEn": "Spain", "photo": ""}, {"id": "M02", "club": "marinos", "name": "スティーブ コリカ", "short": "S.コリカ", "en": "Steve Corica", "nat": "オーストラリア", "natEn": "Australia", "photo": ""}, {"id": "M03", "club": "nagoya", "name": "ミハイロ ペトロヴィッチ", "short": "ペトロヴィッチ", "en": "Mihailo Petrovic", "nat": "オーストリア", "natEn": "Austria", "photo": ""}, {"id": "M04", "club": "kyoto", "name": "ランコ ポポヴィッチ", "short": "ポポヴィッチ", "en": "Ranko Popovic", "nat": "セルビア", "natEn": "Serbia", "photo": ""}, {"id": "M05", "club": "cerezo", "name": "パブロ マチン", "short": "P.マチン", "en": "Pablo Machin", "nat": "スペイン", "natEn": "Spain", "photo": ""}, {"id": "M06", "club": "kobe", "name": "ミヒャエル スキッベ", "short": "スキッベ", "en": "Michael Skibbe", "nat": "ドイツ", "natEn": "Germany", "photo": ""}, {"id": "M07", "club": "hiroshima", "name": "バルトシュ ガウル", "short": "B.ガウル", "en": "Bartosz Gaul", "nat": "ドイツ", "natEn": "Germany", "photo": ""}];
+const DEFAULT_PLAYERS = [{"id": "P001", "club": "kashima", "num": 3, "name": "キム テヒョン", "short": "キム テヒョン", "en": "Kim Tae-hyeon", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P002", "club": "kashima", "num": 35, "name": "元砂 晏翔仁 ウデンバ", "short": "元砂ウデンバ", "en": "Anthony Udemba Motosuna", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P003", "club": "kashima", "num": 8, "name": "マテウス ブエノ", "short": "M.ブエノ", "en": "Matheus Bueno", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P004", "club": "kashima", "num": 9, "name": "レオ セアラ", "short": "レオ セアラ", "en": "Leo Ceara", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P005", "club": "kashima", "num": 17, "name": "エウベル", "short": "エウベル", "en": "Elber", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P006", "club": "kashima", "num": 18, "name": "ヤン マテウス", "short": "ヤン.M", "en": "Yan Matheus", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P007", "club": "kashima", "num": 77, "name": "チャヴリッチ", "short": "チャヴリッチ", "en": "Aleksandar Cavric", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P008", "club": "mito", "num": 27, "name": "ヤクブ スウォビィク", "short": "スウォビィク", "en": "Jakub Slowik", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P009", "club": "mito", "num": 77, "name": "早川 ウワブライト", "short": "早川ウワブライト", "en": "Uwa Bright Hayakawa", "pos": "GK", "type": "mixed", "photo": ""}, {"id": "P010", "club": "mito", "num": 2, "name": "フォファナ マリック", "short": "フォファナ.M", "en": "Malick Fofana", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P011", "club": "mito", "num": 38, "name": "ウーゴ", "short": "ウーゴ", "en": "Hugo", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P012", "club": "mito", "num": 33, "name": "パトリッキ", "short": "パトリッキ", "en": "Patric", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P013", "club": "urawa", "num": 3, "name": "ダニーロ ボザ", "short": "D.ボザ", "en": "Danilo Boza", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P014", "club": "urawa", "num": 10, "name": "マテウス サヴィオ", "short": "M.サヴィオ", "en": "Matheus Savio", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P015", "club": "urawa", "num": 11, "name": "サミュエル グスタフソン", "short": "グスタフソン", "en": "Samuel Gustafson", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P016", "club": "urawa", "num": 40, "name": "ルカ ディドゥリカ", "short": "L.ディドゥリカ", "en": "Luka Didulica", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P017", "club": "urawa", "num": 45, "name": "オナイウ 阿道", "short": "オナイウ阿道", "en": "Ado Onaiwu", "pos": "FW", "type": "mixed", "photo": ""}, {"id": "P018", "club": "chiba", "num": 19, "name": "ホセ スアレス", "short": "H.スアレス", "en": "Jose Suarez", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P019", "club": "chiba", "num": 2, "name": "ンドカ ボニフェイス", "short": "ンドカ.B", "en": "Boniface Nduka", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P020", "club": "chiba", "num": 66, "name": "ダニエル ホール", "short": "D.ホール", "en": "Daniel Hall", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P021", "club": "chiba", "num": 6, "name": "エドゥアルド", "short": "エドゥアルド", "en": "Eduardo", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P022", "club": "chiba", "num": 25, "name": "マテウス インディオ", "short": "M.インディオ", "en": "Matheus Indio", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P023", "club": "chiba", "num": 42, "name": "イサカ ゼイン", "short": "イサカ ゼイン", "en": "Zain Issaka", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P024", "club": "chiba", "num": 45, "name": "ホシャ", "short": "ホシャ", "en": "Rocha", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P025", "club": "chiba", "num": 99, "name": "エリソン", "short": "エリソン", "en": "Erison", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P026", "club": "fctokyo", "num": 81, "name": "キム スンギュ", "short": "キム スンギュ", "en": "Kim Seung-gyu", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P027", "club": "fctokyo", "num": 6, "name": "バングーナガンデ 佳史扶", "short": "バングーナガンデ", "en": "Kashif Bangnagande", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P028", "club": "fctokyo", "num": 24, "name": "アレクサンダー ショルツ", "short": "A.ショルツ", "en": "Alexander Scholz", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P029", "club": "fctokyo", "num": 17, "name": "ニコライ ヴァリス", "short": "N.ヴァリス", "en": "Nicolai Vallys", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P030", "club": "fctokyo", "num": 9, "name": "マルセロ ヒアン", "short": "M.ヒアン", "en": "Marcelo Ryan", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P031", "club": "fctokyo", "num": 55, "name": "尾谷 ディヴァインチネドゥ", "short": "尾谷ディヴァイン", "en": "Divine Chinedu Otani", "pos": "FW", "type": "mixed", "photo": ""}, {"id": "P032", "club": "fctokyo", "num": 99, "name": "ダニ ゴメス", "short": "ダニ ゴメス", "en": "Dani Gomez", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P033", "club": "verdy", "num": 1, "name": "マテウス", "short": "マテウス", "en": "Matheus", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P034", "club": "verdy", "num": 50, "name": "カマラ シェック セザール", "short": "カマラ.C", "en": "Cheick Cesar Camara", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P035", "club": "verdy", "num": 96, "name": "チョ ユミン", "short": "チョ ユミン", "en": "Cho Yu-min", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P036", "club": "verdy", "num": 17, "name": "キム ヒョンウ", "short": "キム ヒョンウ", "en": "Kim Hyeon-woo", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P037", "club": "machida", "num": 66, "name": "コッホ アキ", "short": "コッホ アキ", "en": "Aki Koch", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P038", "club": "machida", "num": 89, "name": "ニコラス", "short": "ニコラス", "en": "Nicolas", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P039", "club": "machida", "num": 2, "name": "トーマス アウエヤン", "short": "T.アウエヤン", "en": "Thomas Ouwejan", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P040", "club": "machida", "num": 4, "name": "菊池 ダビド 流帆", "short": "菊池ダビド", "en": "David Ryuho Kikuchi", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P041", "club": "machida", "num": 5, "name": "ドレシェヴィッチ", "short": "ドレシェヴィッチ", "en": "Ibrahim Dresevic", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P042", "club": "machida", "num": 6, "name": "望月 ヘンリー海輝", "short": "望月ヘンリー", "en": "Henry Heroki Mochizuki", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P043", "club": "machida", "num": 24, "name": "キム ミンテ", "short": "キム ミンテ", "en": "Kim Min-tae", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P044", "club": "machida", "num": 79, "name": "三國 ケースマン エブス", "short": "三國ケースマン", "en": "Keesman Ebuzu Mikuni", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P045", "club": "machida", "num": 28, "name": "チャ ジェフン", "short": "チャ ジェフン", "en": "Cha Je-hoon", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P046", "club": "machida", "num": 31, "name": "ネタ ラヴィ", "short": "ネタ ラヴィ", "en": "Neta Lavi", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P047", "club": "machida", "num": 60, "name": "真也加 チュイ 大夢", "short": "真也加チュイ", "en": "Chuy Hiromu Mayaka", "pos": "MF", "type": "mixed", "photo": ""}, {"id": "P048", "club": "machida", "num": 15, "name": "ミッチェル デューク", "short": "M.デューク", "en": "Mitchell Duke", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P049", "club": "machida", "num": 99, "name": "テテ イェンギ", "short": "T.イェンギ", "en": "Tete Yengi", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P050", "club": "kawasaki", "num": 33, "name": "イ クンヒョン", "short": "イ クンヒョン", "en": "Lee Geun-hyeong", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P051", "club": "kawasaki", "num": 49, "name": "スベンド ブローダーセン", "short": "ブローダーセン", "en": "Svend Brodersen", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P052", "club": "kawasaki", "num": 4, "name": "ペドロ ホマーノ", "short": "P.ホマーノ", "en": "Pedro Romano", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P053", "club": "kawasaki", "num": 22, "name": "フィリップ ウレモヴィッチ", "short": "ウレモヴィッチ", "en": "Filip Uremovic", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P054", "club": "kawasaki", "num": 9, "name": "ラザル ロマニッチ", "short": "ロマニッチ", "en": "Lazar Romanic", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P055", "club": "kawasaki", "num": 23, "name": "マルシーニョ", "short": "マルシーニョ", "en": "Marcinho", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P056", "club": "kawasaki", "num": 93, "name": "カイキ ケイロス", "short": "K.ケイロス", "en": "Kaique Queiroz", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P057", "club": "kawasaki", "num": 97, "name": "デリキ ラセルダ", "short": "D.ラセルダ", "en": "Derik Lacerda", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P058", "club": "marinos", "num": 36, "name": "ルベン ブランコ", "short": "R.ブランコ", "en": "Ruben Blanco", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P059", "club": "marinos", "num": 17, "name": "ジェイソン キニョーネス", "short": "キニョーネス", "en": "Jeison Quinones", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P060", "club": "marinos", "num": 44, "name": "トーマス デン", "short": "トーマス デン", "en": "Thomas Deng", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P061", "club": "marinos", "num": 11, "name": "ジョルディ クルークス", "short": "J.クルークス", "en": "Jordy Croux", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P062", "club": "marinos", "num": 18, "name": "オナイウ 情滋", "short": "オナイウ情滋", "en": "George Onaiwu", "pos": "FW", "type": "mixed", "photo": ""}, {"id": "P063", "club": "marinos", "num": 19, "name": "テヴィス", "short": "テヴィス", "en": "Tevis", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P064", "club": "marinos", "num": 26, "name": "ディーン デイビッド", "short": "D.デイビッド", "en": "Dean David", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P065", "club": "marinos", "num": 30, "name": "ユーリ アラウージョ", "short": "Y.アラウージョ", "en": "Yuri Araujo", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P066", "club": "shimizu", "num": 14, "name": "パク スンウク", "short": "パク スンウク", "en": "Park Seung-wook", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P067", "club": "shimizu", "num": 20, "name": "オム ジュヨン", "short": "オム ジュヨン", "en": "Eom Ju-young", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P068", "club": "shimizu", "num": 25, "name": "マテウス ブルネッティ", "short": "M.ブルネッティ", "en": "Mateus Brunetti", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P069", "club": "shimizu", "num": 51, "name": "住吉 ジェラニレショーン", "short": "住吉ジェラニ", "en": "Jelani Reshaun Sumiyoshi", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P070", "club": "shimizu", "num": 2, "name": "ディエギーニョ", "short": "ディエギーニョ", "en": "Dieguinho", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P071", "club": "shimizu", "num": 6, "name": "ウォン ドゥジェ", "short": "ウォン ドゥジェ", "en": "Won Du-jae", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P072", "club": "shimizu", "num": 7, "name": "カピシャーバ", "short": "カピシャーバ", "en": "Capixaba", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P073", "club": "shimizu", "num": 9, "name": "オ セフン", "short": "オ セフン", "en": "Oh Se-hun", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P074", "club": "shimizu", "num": 13, "name": "ジャーメイン 良", "short": "ジャーメイン良", "en": "Ryo Germain", "pos": "FW", "type": "mixed", "photo": ""}, {"id": "P075", "club": "nagoya", "num": 1, "name": "シュミット ダニエル", "short": "シュミット.D", "en": "Daniel Schmidt", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P076", "club": "nagoya", "num": 35, "name": "ピサノ アレックス幸冬堀尾", "short": "ピサノ.A", "en": "Alex Pisano", "pos": "GK", "type": "mixed", "photo": ""}, {"id": "P077", "club": "nagoya", "num": 45, "name": "オディケ チソン太地", "short": "オディケ太地", "en": "Chison Taichi Odike", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P078", "club": "nagoya", "num": 10, "name": "マテウス カストロ", "short": "M.カストロ", "en": "Mateus Castro", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P079", "club": "nagoya", "num": 25, "name": "マルクス ヴィニシウス", "short": "M.ヴィニシウス", "en": "Marcus Vinicius", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P080", "club": "kyoto", "num": 36, "name": "ファンティーニ 燦", "short": "ファンティーニ燦", "en": "Akira Fantini", "pos": "GK", "type": "mixed", "photo": ""}, {"id": "P081", "club": "kyoto", "num": 90, "name": "ハウス", "short": "ハウス", "en": "Raus", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P082", "club": "kyoto", "num": 5, "name": "アピアタウィア 久", "short": "アピアタウィア久", "en": "Hisashi Appiah Tawiah", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P083", "club": "kyoto", "num": 34, "name": "エンリケ トレヴィザン", "short": "H.トレヴィザン", "en": "Henrique Trevisan", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P084", "club": "kyoto", "num": 43, "name": "ウェベルトン", "short": "ウェベルトン", "en": "Weverton", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P085", "club": "kyoto", "num": 6, "name": "ジョアン ペドロ", "short": "J.ペドロ", "en": "Joao Pedro", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P086", "club": "kyoto", "num": 14, "name": "チアゴ", "short": "チアゴ", "en": "Thiago", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P087", "club": "kyoto", "num": 9, "name": "ラファエル エリアス", "short": "R.エリアス", "en": "Rafael Elias", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P088", "club": "kyoto", "num": 11, "name": "マルコ トゥーリオ", "short": "M.トゥーリオ", "en": "Marco Tulio", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P089", "club": "kyoto", "num": 17, "name": "アレックス ソウザ", "short": "A.ソウザ", "en": "Alex Souza", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P090", "club": "kyoto", "num": 19, "name": "デイビッジ シルバ", "short": "D.シルバ", "en": "Deivid Silva", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P091", "club": "kyoto", "num": 38, "name": "エベルトン マセイオ", "short": "E.マセイオ", "en": "Everton Maceio", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P092", "club": "gamba", "num": 25, "name": "アリ カマラ", "short": "アリ カマラ", "en": "Ali Camara", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P093", "club": "gamba", "num": 20, "name": "イーライ アダムス", "short": "E.アダムス", "en": "Eli Adams", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P094", "club": "gamba", "num": 78, "name": "フアンペ", "short": "フアンペ", "en": "Juanpe", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P095", "club": "gamba", "num": 11, "name": "イッサム ジェバリ", "short": "I.ジェバリ", "en": "Issam Jebali", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P096", "club": "gamba", "num": 23, "name": "デニス ヒュメット", "short": "D.ヒュメット", "en": "Deniz Hummet", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P097", "club": "gamba", "num": 97, "name": "ウェルトン", "short": "ウェルトン", "en": "Welton", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P098", "club": "cerezo", "num": 46, "name": "イシボウ 拳", "short": "イシボウ拳", "en": "Ken Ishibou", "pos": "GK", "type": "mixed", "photo": ""}, {"id": "P099", "club": "cerezo", "num": 15, "name": "ハビ エルナンデス", "short": "J.エルナンデス", "en": "Javi Hernandez", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P100", "club": "cerezo", "num": 27, "name": "ディオン クールズ", "short": "D.クールズ", "en": "Dion Cools", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P101", "club": "cerezo", "num": 43, "name": "エゼモクェ チメヅェ海", "short": "エゼモクェ海", "en": "Chimeze Kai Ezemokwe", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P102", "club": "cerezo", "num": 97, "name": "鷹啄 トラビス", "short": "鷹啄トラビス", "en": "Travis Takahata", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P103", "club": "cerezo", "num": 36, "name": "ジャクソン アーバイン", "short": "J.アーバイン", "en": "Jackson Irvine", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P104", "club": "cerezo", "num": 77, "name": "ルーカス フェルナンデス", "short": "L.フェルナンデス", "en": "Lucas Fernandes", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P105", "club": "cerezo", "num": 9, "name": "櫻川 ソロモン", "short": "櫻川ソロモン", "en": "Solomon Sakuragawa", "pos": "FW", "type": "mixed", "photo": ""}, {"id": "P106", "club": "cerezo", "num": 11, "name": "チアゴ アンドラーデ", "short": "T.アンドラーデ", "en": "Thiago Andrade", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P107", "club": "cerezo", "num": 19, "name": "パブロ サバック", "short": "P.サバック", "en": "Pablo Sabbag", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P108", "club": "kobe", "num": 32, "name": "ウボング リチャード マンデー", "short": "ウボング.R", "en": "Richard Monday Ubong", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P109", "club": "kobe", "num": 3, "name": "マテウス トゥーレル", "short": "M.トゥーレル", "en": "Matheus Thuler", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P110", "club": "kobe", "num": 15, "name": "ジエゴ", "short": "ジエゴ", "en": "Diego", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P111", "club": "kobe", "num": 16, "name": "カエターノ", "short": "カエターノ", "en": "Caetano", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P112", "club": "kobe", "num": 42, "name": "本間 ジャスティン", "short": "本間ジャスティン", "en": "Justin Homma", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P113", "club": "kobe", "num": 9, "name": "アンデルソン ロペス", "short": "A.ロペス", "en": "Anderson Lopes", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P114", "club": "kobe", "num": 26, "name": "ジェアン パトリッキ", "short": "J.パトリッキ", "en": "Jean Patric", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P115", "club": "kobe", "num": 45, "name": "相澤 デイビッド", "short": "相澤デイビッド", "en": "David Aizawa", "pos": "FW", "type": "mixed", "photo": ""}, {"id": "P116", "club": "kobe", "num": 94, "name": "エリキ", "short": "エリキ", "en": "Erik", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P117", "club": "okayama", "num": 1, "name": "レナート モーザー", "short": "R.モーザー", "en": "Lennart Moser", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P118", "club": "okayama", "num": 23, "name": "ケヴィン シルバ", "short": "K.シルバ", "en": "Kevin Silva", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P119", "club": "okayama", "num": 79, "name": "ブラウン ノア 賢信", "short": "ブラウンノア", "en": "Noah Kenshin Browne", "pos": "MF", "type": "mixed", "photo": ""}, {"id": "P120", "club": "okayama", "num": 80, "name": "オベルダン", "short": "オベルダン", "en": "Oberdan", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P121", "club": "okayama", "num": 9, "name": "レオ ガウショ", "short": "レオ ガウショ", "en": "Leo Gaucho", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P122", "club": "okayama", "num": 10, "name": "ナ サンホ", "short": "ナ サンホ", "en": "Na Sang-ho", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P123", "club": "okayama", "num": 99, "name": "ルカオ", "short": "ルカオ", "en": "Lucao", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P124", "club": "hiroshima", "num": 37, "name": "キム ジュソン", "short": "キム ジュソン", "en": "Kim Ju-sung", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P125", "club": "hiroshima", "num": 9, "name": "クシニ イェンギ", "short": "K.イェンギ", "en": "Kusini Yengi", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P126", "club": "hiroshima", "num": 22, "name": "セバスティアン アレー", "short": "S.アレー", "en": "Sebastien Haller", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P127", "club": "fukuoka", "num": 99, "name": "オビ パウエル オビンナ", "short": "オビ パウエル", "en": "Powell Obinna Obi", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P128", "club": "fukuoka", "num": 20, "name": "三國 ケネディエブス", "short": "三國ケネディ", "en": "KennedyEgbus Mikuni", "pos": "DF", "type": "mixed", "photo": ""}, {"id": "P129", "club": "fukuoka", "num": 21, "name": "オリオール ロメウ", "short": "O.ロメウ", "en": "Oriol Romeu", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P130", "club": "fukuoka", "num": 9, "name": "ウェリック ポポ", "short": "W.ポポ", "en": "Werik Popo", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P131", "club": "fukuoka", "num": 32, "name": "サニブラウン ハナン", "short": "サニブラウン.H", "en": "Hanan Sani Brown", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P132", "club": "nagasaki", "num": 30, "name": "ルカ ラドティッチ", "short": "ラドティッチ", "en": "Luka Radotic", "pos": "GK", "type": "pure", "photo": ""}, {"id": "P133", "club": "nagasaki", "num": 4, "name": "エドゥアルド", "short": "エドゥアルド", "en": "Eduardo", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P134", "club": "nagasaki", "num": 45, "name": "ノ ヒョンジュン", "short": "ノ ヒョンジュン", "en": "Noh Hyeon-jun", "pos": "DF", "type": "pure", "photo": ""}, {"id": "P135", "club": "nagasaki", "num": 10, "name": "マテウス ジェズス", "short": "M.ジェズス", "en": "Matheus Jesus", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P136", "club": "nagasaki", "num": 16, "name": "エメルソン", "short": "エメルソン", "en": "Emerson", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P137", "club": "nagasaki", "num": 21, "name": "ディエゴ ピトゥカ", "short": "D.ピトゥカ", "en": "Diego Pituca", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P138", "club": "nagasaki", "num": 46, "name": "チェ ヘソク", "short": "チェ ヘソク", "en": "Choi Hae-seok", "pos": "MF", "type": "pure", "photo": ""}, {"id": "P139", "club": "nagasaki", "num": 9, "name": "チアゴ サンタナ", "short": "T.サンタナ", "en": "Thiago Santana", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P140", "club": "nagasaki", "num": 11, "name": "ノーマン キャンベル", "short": "N.キャンベル", "en": "Norman Campbell", "pos": "FW", "type": "pure", "photo": ""}, {"id": "P141", "club": "nagasaki", "num": 99, "name": "ジョナタン ジュニオール", "short": "J.ジュニオール", "en": "Jonatan Junior", "pos": "FW", "type": "pure", "photo": ""}];
 
 let MANAGERS = DEFAULT_MANAGERS.map(m => ({ ...m }));
 let PLAYERS = DEFAULT_PLAYERS.map(p => ({ ...p }));
@@ -918,7 +822,6 @@ const I18N = {
     allPlayersBtn: "📋 全選手一覧",
     unlockAll: "🔓 ロック解除",
     importBtn: "📥 リスト編集",
-    chaosLabel: "実況カオス度",
     applyCustom: "この布陣でシャッフル",
     customStatusOk: (n) => `フィールド計 ${n}人（OK）`,
     customStatusErr: (n) => `フィールド計 ${n}人（合計10人・DF/FWは1人以上）`,
@@ -947,7 +850,7 @@ const I18N = {
     typeMixed: "漢字＋カタカナ混在",
     mgrRole: "監督",
     roles: { GK: "GK", DF: "DF", MF: "MF", OMF: "OMF", FW: "FW" },
-    resClubPos: (club, pos) => `${club}・${pos}`,
+    resClubPos: (club, pos) => `${club} · ${pos}`,
     rosterModalTitle: (n) => `対象選手一覧（${n}名）`,
     managerModalTitle: (n) => `J1 カタカナ名監督一覧（${n}名）`,
     allClubs: "全クラブ",
@@ -973,21 +876,20 @@ const I18N = {
     shareBench: "ベンチ",
     shareHashtags: "#J1カタカナシャッフラー #Jリーグ",
     pngFormation: (label) => `布陣：${label}`,
-    pngChaosPrefix: "実況カオス度：",
     diag: {
       emergGkTag: (name, pos) => `🚨 緊急GK：${name}(${pos})`,
-      emergGkNote: (name, pos) => `本職${pos}の${name}がゴールマウスを守る緊急事態。`,
+      emergGkNote: (name, pos) => `本職${pos}の${name}がゴールマウスを守る緊急布陣。`,
       normalGkTag: (name, club) => `🧤 GK：${name}(${club})`,
       mixTag: (pureN, mixN) => `🔤 純カタカナ ${pureN} : 混在 ${mixN}`,
       clubsTag: (n) => `🏟️ スタメン ${n}クラブ混成`,
       sameClubTag: (club, n) => `🤝 ${club}勢が先発${n}名`,
-      sameClubNote: (club, n) => `${club}から${n}名が同時先発し、クラブ連携が炸裂。`,
+      sameClubNote: (club, n) => `${club}から${n}名が同時先発。`,
       mgrMatchTag: (club) => `👔 ${club}の監督＆教え子ライン`,
-      mgrMatchNote: (mgr, club) => `${mgr}監督のもとに古巣・所属の${club}勢が集結。`,
+      mgrMatchNote: (mgr, club) => `${mgr}監督のもとに所属クラブの${club}勢が先発入り。`,
       gkFieldTag: (name, role) => `⚡ GK${name}が${role}起用`,
-      gkFieldNote: (name, role) => `GK${name}を${role}へ前線投入する奇策が発動。`,
-      mixedFullNote: "漢字＋カタカナ混在メンバーだけで構成された超個性派イレブン。早川ウワブライトやアピアタウィア久ら多才な顔ぶれがピッチを彩ります。",
-      defaultNote: (mgr, clubN) => `${mgr}監督が率いる全${clubN}クラブ混成のカタカナ軍団。実況席の滑舌が試される豪華ドリームチームです。`
+      gkFieldNote: (name, role) => `GK${name}を${role}へ前線投入。`,
+      mixedFullNote: "漢字＋カタカナ混在メンバーだけで構成されたJ1選抜イレブン。",
+      defaultNote: (mgr, clubN) => `${mgr}監督が率いる全${clubN}クラブ混成のJ1カタカナ選手ドリームチーム。`
     }
   },
   en: {
@@ -1002,12 +904,11 @@ const I18N = {
     mode: "Mode",
     modeFit: "Best Fit",
     modeGk: "Fixed GK Random",
-    modeChaos: "Full Chaos",
+    modeChaos: "Full Random",
     shuffle: "🔀 Shuffle!",
     allPlayersBtn: "📋 Full Roster",
     unlockAll: "🔓 Unlock All",
     importBtn: "📥 Edit Data",
-    chaosLabel: "Chaos Meter",
     applyCustom: "Shuffle Formation",
     customStatusOk: (n) => `Outfield: ${n} (OK)`,
     customStatusErr: (n) => `Outfield: ${n} (Need 10, min 1 DF & 1 FW)`,
@@ -1062,7 +963,6 @@ const I18N = {
     shareBench: "SUB",
     shareHashtags: "#J1KatakanaShuffler #JLeague",
     pngFormation: (label) => `Formation: ${label}`,
-    pngChaosPrefix: "Chaos: ",
     diag: {
       emergGkTag: (name, pos) => `🚨 Emergency GK: ${name} (${pos})`,
       emergGkNote: (name, pos) => `Emergency in goal: natural ${pos} ${name} is between the sticks.`,
@@ -1070,13 +970,13 @@ const I18N = {
       mixTag: (pureN, mixN) => `🔤 Pure ${pureN} : Mixed ${mixN}`,
       clubsTag: (n) => `🏟️ ${n} J1 Clubs Represented`,
       sameClubTag: (club, n) => `🤝 ${n} from ${club}`,
-      sameClubNote: (club, n) => `${n} players from ${club} start together for instant chemistry.`,
-      mgrMatchTag: (club) => `👔 ${club} Manager Reunion`,
+      sameClubNote: (club, n) => `${n} players from ${club} start together.`,
+      mgrMatchTag: (club) => `👔 ${club} Manager Connection`,
       mgrMatchNote: (mgr, club) => `${mgr} reunites with ${club} players in the Starting XI.`,
       gkFieldTag: (name, role) => `⚡ GK ${name} at ${role}`,
       gkFieldNote: (name, role) => `Bold tactics: keeper ${name} deployed outfield at ${role}.`,
-      mixedFullNote: "An all Kanji+Katakana XI packed with rising dual-heritage talent across J1.",
-      defaultNote: (mgr, clubN) => `A ${clubN}-club J1 Katakana all-star XI led by ${mgr} — a true tongue-twister for the broadcast booth.`
+      mixedFullNote: "An all Kanji+Katakana XI across J1.",
+      defaultNote: (mgr, clubN) => `A ${clubN}-club J1 Katakana all-star XI led by ${mgr}.`
     }
   },
   pt: {
@@ -1091,12 +991,11 @@ const I18N = {
     mode: "Modo",
     modeFit: "Por Posição",
     modeGk: "GOL Fixo",
-    modeChaos: "Caos Total",
+    modeChaos: "Aleatório Total",
     shuffle: "🔀 Sortear!",
     allPlayersBtn: "📋 Elenco Total",
     unlockAll: "🔓 Desbloquear",
     importBtn: "📥 Editar Lista",
-    chaosLabel: "Caos",
     applyCustom: "Sortear Formação",
     customStatusOk: (n) => `Linha: ${n} (OK)`,
     customStatusErr: (n) => `Linha: ${n} (Total 10, mín. 1 DEF e 1 ATA)`,
@@ -1151,7 +1050,6 @@ const I18N = {
     shareBench: "Banco",
     shareHashtags: "#J1KatakanaShuffler #JLeague",
     pngFormation: (label) => `Formação: ${label}`,
-    pngChaosPrefix: "Caos: ",
     diag: {
       emergGkTag: (name, pos) => `🚨 GOL improvisado: ${name} (${pos})`,
       emergGkNote: (name, pos) => `Emergência no gol com ${name} (${pos})!`,
@@ -1159,13 +1057,13 @@ const I18N = {
       mixTag: (pureN, mixN) => `🔤 Puro ${pureN} : Misto ${mixN}`,
       clubsTag: (n) => `🏟️ ${n} clubes da J1`,
       sameClubTag: (club, n) => `🤝 ${n} do ${club}`,
-      sameClubNote: (club, n) => `${n} titulares do ${club} garantem entrosamento instantâneo.`,
+      sameClubNote: (club, n) => `${n} titulares do ${club}.`,
       mgrMatchTag: (club) => `👔 Conexão ${club}`,
       mgrMatchNote: (mgr, club) => `${mgr} reencontra atletas do ${club} no time titular.`,
       gkFieldTag: (name, role) => `⚡ GOL ${name} como ${role}`,
       gkFieldNote: (name, role) => `Tática ousada: goleiro ${name} jogando na linha (${role}).`,
       mixedFullNote: "Seleção 100% de nomes mistos Kanji + Katakana da J1!",
-      defaultNote: (mgr, clubN) => `Seleção de ${clubN} clubes comandada por ${mgr} — teste de fogo para o narrador!`
+      defaultNote: (mgr, clubN) => `Seleção de ${clubN} clubes comandada por ${mgr}.`
     }
   }
 };
@@ -1181,7 +1079,7 @@ const PRESET_FORMATIONS = {
 };
 
 const BENCH_MAX = 9;
-const STORAGE_KEY_CUSTOM = "j1_katakana_custom_players_v1";
+const STORAGE_KEY_CUSTOM = "j1_katakana_custom_players_v2";
 
 function loadSavedPlayers() {
   try {
@@ -1203,13 +1101,13 @@ let state = {
   formationKey: "4-4-2",
   custom: { df: 4, mf: 3, omf: 2, fw: 1 },
   mode: "fit",
-  slots: [],          // 11 items
-  reserves: [],       // up to 9 playerIds
+  slots: [],
+  reserves: [],
   managerId: MANAGERS[0].id,
   lockedManager: false,
   lockedSlots: new Set(),
-  selectedTarget: null, // { type: 'slot'|'res', index }
-  rosterModalMode: "players" // "players" | "managers"
+  selectedTarget: null,
+  rosterModalMode: "players"
 };
 
 function t() { return I18N[state.lang] || I18N.ja; }
@@ -1240,16 +1138,47 @@ function getFilterLabel() {
   return L.filterAll(n);
 }
 
-function renderAvatarInner(entity, isManager = false) {
+/* Uniform SVG (No initials, pure kit shape + bold jersey number) */
+function renderKitVisual(entity, isManager = false) {
   const c = clubObj(entity.club);
   if (entity.photo) {
-    return `<img src="${entity.photo}" alt="${pName(entity)}">`;
+    return `<div class="photo-circle"><img src="${entity.photo}" alt="${pName(entity)}"></div>`;
   }
-  const lightCls = c.fg === "#111827" ? " light-fg" : "";
   if (isManager) {
-    return `<div class="kit-badge mgr-badge"><span class="kit-num">${entity.initials || "MGR"}</span><span class="kit-init">${t().mgrRole}</span></div>`;
+    return `
+      <svg class="kit-svg" viewBox="0 0 64 60" aria-hidden="true">
+        <path d="M18 8 L25 5 L32 14 L39 5 L46 8 L60 19 L54 32 L47 28 L46 56 L18 56 L17 28 L10 32 L4 19 Z"
+              fill="#0f172a" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+        <polygon points="25,6 32,26 39,6" fill="#ffffff"/>
+        <polygon points="32,12 29,18 32,33 35,18" fill="${c.color}"/>
+        <polygon points="25,6 22,22 30,27" fill="#1e293b"/>
+        <polygon points="39,6 42,22 34,27" fill="#1e293b"/>
+        <rect x="20" y="42" width="24" height="10" rx="3" fill="${c.color}" opacity="0.92"/>
+        <text x="32" y="49.5" text-anchor="middle" font-size="8.2" font-weight="900" fill="${c.fg}" font-family="sans-serif">${t().mgrRole}</text>
+      </svg>
+    `;
   }
-  return `<div class="kit-badge${lightCls}"><span class="kit-num">${entity.num}</span><span class="kit-init">${entity.initials || pShort(entity).slice(0,2)}</span></div>`;
+  const numStr = String(entity.num);
+  const numSize = numStr.length >= 2 ? 21 : 23;
+  return `
+    <svg class="kit-svg" viewBox="0 0 64 60" aria-hidden="true">
+      <path d="M19 7 L25 5 C27 11 37 11 39 5 L45 7 L60 18 L53 31 L46 27 L46 56 L18 56 L18 27 L11 31 L4 18 Z"
+            fill="${c.color}" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+      <!-- Sleeve trim -->
+      <path d="M5 19 L11 30 L14 28 L8 17 Z" fill="${c.accent}" opacity="0.95"/>
+      <path d="M59 19 L53 30 L50 28 L56 17 Z" fill="${c.accent}" opacity="0.95"/>
+      <!-- Side accent bars -->
+      <rect x="18.8" y="28" width="3.2" height="26.5" fill="${c.accent}" opacity="0.88"/>
+      <rect x="42" y="28" width="3.2" height="26.5" fill="${c.accent}" opacity="0.88"/>
+      <!-- Collar -->
+      <path d="M24 6 C27 13 37 13 40 6" fill="none" stroke="${c.accent}" stroke-width="3" stroke-linecap="round"/>
+      <!-- Subtle top sheen -->
+      <path d="M21 12 L43 12 L43 20 L21 20 Z" fill="#ffffff" opacity="0.08"/>
+      <!-- Jersey number -->
+      <text x="32" y="41" text-anchor="middle" font-size="${numSize}" font-weight="900"
+            fill="${c.fg}" font-family="system-ui, -apple-system, sans-serif" letter-spacing="-0.8">${numStr}</text>
+    </svg>
+  `;
 }
 
 function applyStaticI18n() {
@@ -1279,7 +1208,6 @@ function applyStaticI18n() {
   document.getElementById("openRosterBtn").textContent = L.allPlayersBtn;
   document.getElementById("unlockAllBtn").textContent = L.unlockAll;
   document.getElementById("openImportBtn").textContent = L.importBtn;
-  document.getElementById("lblChaos").textContent = L.chaosLabel;
   document.getElementById("applyCustomBtn").textContent = L.applyCustom;
   document.getElementById("lblCustomDf").textContent = L.roles.DF;
   document.getElementById("lblCustomMf").textContent = L.roles.MF;
@@ -1314,24 +1242,24 @@ function getActiveFormation() {
 function buildSlotCoords(formation) {
   const slots = [];
   const lineCount = formation.lines.length;
-  const yPresets = { 2: [24, 62], 3: [18, 45, 68], 4: [14, 33, 52, 70] };
-  const yVals = yPresets[lineCount] || formation.lines.map((_, i) => 15 + (55 / Math.max(1, lineCount - 1)) * i);
+  const yPresets = { 2: [24, 62], 3: [17, 44, 68], 4: [13.5, 32.5, 52, 70.5] };
+  const yVals = yPresets[lineCount] || formation.lines.map((_, i) => 14 + (56 / Math.max(1, lineCount - 1)) * i);
 
   formation.lines.forEach((line, li) => {
     const y = yVals[li];
     const n = line.count;
     const tVal = (y - 12) / 76;
-    const halfSpanBase = 26 + tVal * 13;
-    const maxSpan = n === 1 ? 0 : (n === 2 ? halfSpanBase * 0.52 : (n === 3 ? halfSpanBase * 0.78 : (n === 4 ? halfSpanBase * 0.96 : halfSpanBase * 1.04)));
+    const halfSpanBase = 27 + tVal * 13;
+    const maxSpan = n === 1 ? 0 : (n === 2 ? halfSpanBase * 0.56 : (n === 3 ? halfSpanBase * 0.82 : (n === 4 ? halfSpanBase * 0.99 : halfSpanBase * 1.07)));
     for (let i = 0; i < n; i++) {
       const ratio = n === 1 ? 0 : (i / (n - 1)) * 2 - 1;
       const x = 50 + ratio * maxSpan;
       let yAdj = y;
-      if (n >= 4 && (i === 0 || i === n - 1)) yAdj += (line.role === "DF" ? -2.2 : -1.5);
+      if (n >= 4 && (i === 0 || i === n - 1)) yAdj += (line.role === "DF" ? -2.4 : -1.8);
       slots.push({ role: line.role, x, y: yAdj, playerId: null, lineCount: n });
     }
   });
-  slots.push({ role: "GK", x: 50, y: 87.5, playerId: null, lineCount: 1 });
+  slots.push({ role: "GK", x: 50, y: 88, playerId: null, lineCount: 1 });
   return slots;
 }
 
@@ -1435,7 +1363,6 @@ function shuffleSquad(animate = true) {
     });
   }
 
-  // Bench: prioritize 1 GK on bench in fit mode if available
   const newReserves = new Array(resCount).fill(null);
   lockedResMap.forEach((pid, idx) => { newReserves[idx] = pid; });
   const hasBenchGk = newReserves.some(pid => pid && playerMap[pid].pos === "GK");
@@ -1493,7 +1420,7 @@ function openProfile(entity, isManager, ev) {
   const L = t();
   const c = clubObj(entity.club);
   const box = document.getElementById("modalAvatarBox");
-  box.innerHTML = `<div class="avatar-ring" style="--club-color:${c.color};--club-accent:${c.accent};--club-fg:${c.fg};">${renderAvatarInner(entity, isManager)}</div>`;
+  box.innerHTML = `<div class="kit-wrap" style="--club-color:${c.color};--club-accent:${c.accent};--club-fg:${c.fg};">${renderKitVisual(entity, isManager)}</div>`;
   document.getElementById("modalPlayerName").textContent = pName(entity);
   document.getElementById("modalPlayerEn").textContent = entity.en || "";
   const body = document.getElementById("modalSpecBody");
@@ -1520,16 +1447,14 @@ function analyzeLineup() {
   const gkPlayer = playerMap[state.slots[10]?.playerId];
   const mgr = managerMap[state.managerId] || MANAGERS[0];
 
-  let chaosScore = 2;
   const tags = [];
   const notes = [];
 
   if (gkPlayer && gkPlayer.pos !== "GK") {
-    chaosScore += 2;
     tags.push({ text: D.emergGkTag(pShort(gkPlayer), roleLabel(gkPlayer.pos)), cls: "hot" });
     notes.push(D.emergGkNote(pName(gkPlayer), roleLabel(gkPlayer.pos)));
   } else if (gkPlayer) {
-    tags.push({ text: D.normalGkTag(pShort(gkPlayer), cShort(gkPlayer.club)), cls: "" });
+    tags.push({ text: D.normalGkTag(pName(gkPlayer), cShort(gkPlayer.club)), cls: "" });
   }
 
   const pureN = starters.filter(p => p.type === "pure").length;
@@ -1543,7 +1468,6 @@ function analyzeLineup() {
 
   const topClub = Object.entries(clubCounts).sort((a,b) => b[1] - a[1])[0];
   if (topClub && topClub[1] >= 3) {
-    chaosScore += 0.5;
     tags.push({ text: D.sameClubTag(cShort(topClub[0]), topClub[1]), cls: "warn" });
     notes.push(D.sameClubNote(cName(topClub[0]), topClub[1]));
   }
@@ -1556,18 +1480,15 @@ function analyzeLineup() {
   state.slots.slice(0, 10).forEach(s => {
     const gp = playerMap[s.playerId];
     if (gp && gp.pos === "GK") {
-      chaosScore += 1.5;
       tags.push({ text: D.gkFieldTag(pShort(gp), roleLabel(s.role)), cls: "hot" });
       notes.push(D.gkFieldNote(pName(gp), roleLabel(s.role)));
     }
   });
 
-  if (clubNum >= 10) chaosScore += 1;
   if (state.nameFilter === "mixed" && notes.length === 0) notes.push(D.mixedFullNote);
   if (notes.length === 0) notes.push(D.defaultNote(mgr ? pName(mgr) : "", clubNum));
 
-  const stars = Math.max(1, Math.min(5, Math.round(chaosScore)));
-  return { stars, tags, comment: notes.join(" ") };
+  return { tags, comment: notes.join(" ") };
 }
 
 function render(animate = false) {
@@ -1584,9 +1505,12 @@ function render(animate = false) {
     const isSelected = state.selectedTarget && state.selectedTarget.type === "slot" && state.selectedTarget.index === idx;
     const isLocked = state.lockedSlots.has(idx);
     const isEmergencyGk = (slot.role === "GK" && p.pos !== "GK") || (slot.role !== "GK" && p.pos === "GK");
+    const fullName = pName(p);
+    const isLong = fullName.length >= 10;
 
+    const rowCls = slot.lineCount >= 5 ? " row-5plus" : (slot.lineCount === 4 ? " row-4" : "");
     const node = document.createElement("div");
-    node.className = "player-node" + (slot.lineCount >= 5 ? " row-5plus" : "") + (isSelected ? " selected" : "") + (animate ? " anim-pop" : "");
+    node.className = "player-node" + rowCls + (isSelected ? " selected" : "") + (animate ? " anim-pop" : "");
     node.style.left = `${slot.x}%`;
     node.style.top = `${slot.y}%`;
     node.style.setProperty("--club-color", c.color);
@@ -1595,16 +1519,19 @@ function render(animate = false) {
     node.addEventListener("click", () => handleNodeClick("slot", idx));
 
     node.innerHTML = `
-      <div class="avatar-wrap">
-        <div class="avatar-ring">${renderAvatarInner(p, false)}</div>
+      <div class="kit-wrap">
+        ${renderKitVisual(p, false)}
         <button class="mini-btn lock-btn ${isLocked ? "locked" : ""}" type="button" title="${isLocked ? L.lockUnlock : L.lockSlot}">${isLocked ? "🔒" : "🔓"}</button>
         <button class="mini-btn info-btn" type="button" title="${L.profileTitle}">i</button>
-        ${p.type === "mixed" ? `<span class="type-dot mixed" title="${L.typeMixed}">混</span>` : ""}
-        ${isEmergencyGk ? `<span class="pos-alert">${L.posAlert(roleLabel(p.pos))}</span>` : ""}
       </div>
-      <div class="name-plate">
-        <div class="player-name"><span class="label-full">${pName(p)}</span><span class="label-short">${pShort(p)}</span></div>
-        <div class="player-club"><span class="label-full">${cName(p.club)}</span><span class="label-short">${cShort(p.club)}</span></div>
+      <div class="name-card">
+        <div class="player-name${isLong ? " long-name" : ""}">${fullName}</div>
+        <div class="player-meta-row">
+          <span class="club-dot"></span>
+          <span>${cShort(p.club)}</span>
+          ${p.type === "mixed" ? `<span class="mix-pill">混</span>` : ""}
+          ${isEmergencyGk ? `<span class="pos-alert-pill">${L.posAlert(roleLabel(p.pos))}</span>` : ""}
+        </div>
       </div>
     `;
     node.querySelector(".lock-btn").addEventListener("click", ev => toggleLock(idx, ev));
@@ -1619,15 +1546,17 @@ function render(animate = false) {
     const mc = clubObj(mgr.club);
     mgrEl.innerHTML = `
       <div class="manager-box" style="--club-color:${mc.color};--club-accent:${mc.accent};--club-fg:${mc.fg};">
-        <div class="avatar-wrap">
-          <div class="avatar-ring">${renderAvatarInner(mgr, true)}</div>
-          <button class="mini-btn lock-btn ${state.lockedManager ? "locked" : ""}" id="mgrLockBtn" type="button" title="${state.lockedManager ? L.lockUnlock : L.lockMgr}">${state.lockedManager ? "🔒" : "🔓"}</button>
-          <button class="mini-btn info-btn" id="mgrInfoBtn" type="button" title="${L.profileTitle}">i</button>
-        </div>
+        <div class="kit-wrap">${renderKitVisual(mgr, true)}</div>
         <div class="manager-meta">
-          <span class="manager-role-pill">${L.mgrRole}</span>
           <div class="manager-name">${pName(mgr)}</div>
-          <div class="manager-club">${cName(mgr.club)}</div>
+          <div class="manager-club">
+            <span class="mgr-tag">${L.mgrRole}</span>
+            <span>${cName(mgr.club)}</span>
+          </div>
+        </div>
+        <div class="row-actions">
+          <button class="row-btn ${state.lockedManager ? "locked" : ""}" id="mgrLockBtn" type="button" title="${state.lockedManager ? L.lockUnlock : L.lockMgr}">${state.lockedManager ? "🔒" : "🔓"}</button>
+          <button class="row-btn info" id="mgrInfoBtn" type="button" title="${L.profileTitle}">i</button>
         </div>
       </div>
     `;
@@ -1640,7 +1569,7 @@ function render(animate = false) {
     mgrEl.querySelector("#mgrInfoBtn").addEventListener("click", ev => openProfile(mgr, true, ev));
   }
 
-  // Bench 9
+  // Bench 9 (Wide Name-First List)
   document.getElementById("reserveHead").textContent = L.reserveHead(state.reserves.length);
   const resEl = document.getElementById("reserveList");
   resEl.innerHTML = "";
@@ -1652,33 +1581,34 @@ function render(animate = false) {
     const isSelected = state.selectedTarget && state.selectedTarget.type === "res" && state.selectedTarget.index === idx;
     const isLocked = state.lockedSlots.has(lockKey);
 
-    const card = document.createElement("div");
-    card.className = "reserve-node" + (isSelected ? " selected" : "");
-    card.style.setProperty("--club-color", c.color);
-    card.style.setProperty("--club-accent", c.accent);
-    card.style.setProperty("--club-fg", c.fg);
-    card.addEventListener("click", () => handleNodeClick("res", idx));
+    const row = document.createElement("div");
+    row.className = "reserve-row" + (isSelected ? " selected" : "");
+    row.style.setProperty("--club-color", c.color);
+    row.style.setProperty("--club-accent", c.accent);
+    row.style.setProperty("--club-fg", c.fg);
+    row.addEventListener("click", () => handleNodeClick("res", idx));
 
-    card.innerHTML = `
-      <div class="avatar-wrap">
-        <div class="avatar-ring">${renderAvatarInner(p, false)}</div>
-        <button class="mini-btn lock-btn ${isLocked ? "locked" : ""}" type="button" title="${isLocked ? L.lockUnlock : L.lockBench}">${isLocked ? "🔒" : "🔓"}</button>
-        <button class="mini-btn info-btn" type="button" title="${L.profileTitle}">i</button>
-        ${p.type === "mixed" ? `<span class="type-dot mixed" title="${L.typeMixed}">混</span>` : ""}
+    row.innerHTML = `
+      <div class="kit-wrap">${renderKitVisual(p, false)}</div>
+      <div class="reserve-info">
+        <div class="reserve-name">${pName(p)}</div>
+        <div class="reserve-sub">
+          <span>${L.resClubPos(cShort(p.club), roleLabel(p.pos))}</span>
+          ${p.type === "mixed" ? `<span class="mix-pill">混</span>` : ""}
+        </div>
       </div>
-      <div class="name-plate">
-        <div class="player-name">${pShort(p)}</div>
-        <div class="player-club">${L.resClubPos(cShort(p.club), roleLabel(p.pos))}</div>
+      <div class="row-actions">
+        <button class="row-btn ${isLocked ? "locked" : ""}" type="button" title="${isLocked ? L.lockUnlock : L.lockBench}">${isLocked ? "🔒" : "🔓"}</button>
+        <button class="row-btn info" type="button" title="${L.profileTitle}">i</button>
       </div>
     `;
-    card.querySelector(".lock-btn").addEventListener("click", ev => toggleLock(lockKey, ev));
-    card.querySelector(".info-btn").addEventListener("click", ev => openProfile(p, false, ev));
-    resEl.appendChild(card);
+    row.querySelector(".row-btn:not(.info)").addEventListener("click", ev => toggleLock(lockKey, ev));
+    row.querySelector(".row-btn.info").addEventListener("click", ev => openProfile(p, false, ev));
+    resEl.appendChild(row);
   });
 
   // Diagnostics
   const diag = analyzeLineup();
-  document.getElementById("chaosStars").textContent = "★".repeat(diag.stars) + "☆".repeat(5 - diag.stars);
   document.getElementById("diagTags").innerHTML = diag.tags.map(tg => `<span class="diag-tag ${tg.cls}">${tg.text}</span>`).join("");
   document.getElementById("diagComment").textContent = diag.comment;
 }
@@ -1720,7 +1650,7 @@ function renderRosterModalList() {
       item.style.setProperty("--club-accent", c.accent);
       item.style.setProperty("--club-fg", c.fg);
       item.innerHTML = `
-        <div class="avatar-ring">${renderAvatarInner(m, true)}</div>
+        <div class="kit-wrap">${renderKitVisual(m, true)}</div>
         <div class="roster-item-info">
           <div class="roster-item-name">${pName(m)}</div>
           <div class="roster-item-sub">${cName(m.club)}</div>
@@ -1779,10 +1709,10 @@ function renderRosterModalList() {
     item.style.setProperty("--club-accent", c.accent);
     item.style.setProperty("--club-fg", c.fg);
     item.innerHTML = `
-      <div class="avatar-ring">${renderAvatarInner(p, false)}</div>
+      <div class="kit-wrap">${renderKitVisual(p, false)}</div>
       <div class="roster-item-info">
-        <div class="roster-item-name">#${p.num} ${pName(p)}</div>
-        <div class="roster-item-sub">${cShort(p.club)} · ${roleLabel(p.pos)}${p.type === "mixed" ? " · 混" : ""}</div>
+        <div class="roster-item-name">${pName(p)}</div>
+        <div class="roster-item-sub">#${p.num} · ${cShort(p.club)} · ${roleLabel(p.pos)}${p.type === "mixed" ? " · 混" : ""}</div>
       </div>
       ${inStarter ? `<span class="squad-pill">${L.pillStarter}</span>` : (inBench ? `<span class="squad-pill bench">${L.pillBench}</span>` : "")}
     `;
@@ -1801,7 +1731,6 @@ function pickPlayerFromRoster(pid) {
     document.getElementById("rosterModal").classList.remove("open");
     return;
   }
-
   if (existingSlotIdx !== -1) state.slots[existingSlotIdx].playerId = oldPid;
   else if (existingResIdx !== -1) state.reserves[existingResIdx] = oldPid;
 
@@ -1822,14 +1751,6 @@ function matchClubKey(rawClub) {
   }
   return s;
 }
-function makeInitials(name, en) {
-  if (en) {
-    const parts = en.trim().split(/\s+/);
-    if (parts.length >= 2) return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
-    return parts[0].slice(0, 2).toUpperCase();
-  }
-  return name.replace(/\s+/g, "").slice(0, 2);
-}
 function parseImportText(text) {
   const trimmed = text.trim();
   if (!trimmed) return [];
@@ -1843,14 +1764,13 @@ function parseImportText(text) {
       short: String(x.short || x.name).trim(),
       en: String(x.en || x.name).trim(),
       pos: ["GK","DF","MF","FW"].includes(String(x.pos).toUpperCase()) ? String(x.pos).toUpperCase() : "MF",
-      initials: x.initials || makeInitials(String(x.name), x.en || ""),
       type: /[\u4E00-\u9FFF\u3400-\u4DBF\u3040-\u309F]/.test(String(x.name)) ? "mixed" : "pure",
       photo: x.photo || ""
     }));
   }
   const lines = trimmed.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
   const out = [];
-  lines.forEach((line, idx) => {
+  lines.forEach(line => {
     const cols = line.includes("\t") ? line.split("\t") : line.split(",");
     if (cols.length < 4) return;
     const club = matchClubKey(cols[0]);
@@ -1870,7 +1790,6 @@ function parseImportText(text) {
       short: name.length > 9 ? name.slice(0, 8) : name,
       en,
       pos,
-      initials: makeInitials(name, cols[4] ? en : ""),
       type: /[\u4E00-\u9FFF\u3400-\u4DBF\u3040-\u309F]/.test(name) ? "mixed" : "pure",
       photo
     });
@@ -1882,7 +1801,7 @@ function buildShareText() {
   const L = t();
   const form = getActiveFormation();
   const mgr = managerMap[state.managerId];
-  const fmt = (p) => `#${p.num}${pShort(p)}(${cShort(p.club)})`;
+  const fmt = (p) => `${pName(p)}(${cShort(p.club)})`;
   const byRole = (role) => state.slots.filter(s => s.role === role).map(s => fmt(playerMap[s.playerId]));
   const lines = [L.shareHeader(form.label, getFilterLabel())];
   if (mgr) lines.push(`${L.shareMgr}：${pName(mgr)}(${cShort(mgr.club)})`);
@@ -1923,7 +1842,7 @@ function loadImage(src) {
 
 async function exportPng() {
   const L = t();
-  const W = 1720, H = 1100;
+  const W = 1760, H = 1120;
   const canvas = document.createElement("canvas");
   canvas.width = W; canvas.height = H;
   const ctx = canvas.getContext("2d");
@@ -1943,60 +1862,47 @@ async function exportPng() {
   ctx.beginPath(); ctx.arc(69, 60, 5.5, 0, Math.PI * 2); ctx.fill();
 
   const form = getActiveFormation();
-  const diag = analyzeLineup();
   ctx.fillStyle = "#0f172a";
-  ctx.font = "900 32px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+  ctx.font = "900 34px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
   ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  ctx.fillText(L.title, 94, 56, 470);
+  ctx.fillText(L.title, 94, 57, 540);
 
   // Formation badge
   ctx.fillStyle = "#f1f5f9";
-  drawRoundedRect(ctx, 580, 22, 230, 46, 12); ctx.fill();
+  drawRoundedRect(ctx, 660, 22, 236, 46, 12); ctx.fill();
   ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = "#0f172a";
   ctx.font = "800 20px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
   ctx.textAlign = "center";
-  ctx.fillText(L.pngFormation(form.label), 695, 52, 210);
+  ctx.fillText(L.pngFormation(form.label), 778, 52, 216);
 
   // Filter badge
   ctx.fillStyle = "#eff6ff";
-  drawRoundedRect(ctx, 826, 22, 290, 46, 12); ctx.fill();
+  drawRoundedRect(ctx, 912, 22, 310, 46, 12); ctx.fill();
   ctx.strokeStyle = "#93c5fd"; ctx.lineWidth = 2; ctx.stroke();
   ctx.fillStyle = "#1e3a8a";
-  ctx.font = "800 18px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
-  ctx.fillText(getFilterLabel(), 971, 52, 270);
-
-  // Chaos badge
-  const starsText = "★".repeat(diag.stars) + "☆".repeat(5 - diag.stars);
-  ctx.fillStyle = "#111827";
-  drawRoundedRect(ctx, 1132, 22, 300, 46, 12); ctx.fill();
-  ctx.fillStyle = "#ffffff";
-  ctx.font = "800 18px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
-  ctx.textAlign = "left";
-  ctx.fillText(L.pngChaosPrefix, 1152, 52);
-  ctx.fillStyle = "#facc15";
-  ctx.font = "900 22px sans-serif";
-  ctx.fillText(starsText, 1290, 52);
+  ctx.font = "800 19px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+  ctx.fillText(getFilterLabel(), 1067, 52, 290);
 
   // Pitch
-  const px = 24, py = 90, pw = 1216, ph = 986;
-  const topLeft = [px + 136, py + 16], topRight = [px + pw - 136, py + 16];
-  const botRight = [px + pw - 14, py + ph - 16], botLeft = [px + 14, py + ph - 16];
+  const px = 24, py = 90, pw = 1226, ph = 1006;
+  const topLeft = [px + 124, py + 16], topRight = [px + pw - 124, py + 16];
+  const botRight = [px + pw - 12, py + ph - 16], botLeft = [px + 12, py + ph - 16];
   const grad = ctx.createLinearGradient(0, py, 0, py + ph);
-  grad.addColorStop(0, "#3a9b4f"); grad.addColorStop(1, "#256f36");
+  grad.addColorStop(0, "#36954a"); grad.addColorStop(1, "#206530");
 
   ctx.save();
   ctx.beginPath();
   ctx.moveTo(...topLeft); ctx.lineTo(...topRight); ctx.lineTo(...botRight); ctx.lineTo(...botLeft); ctx.closePath();
   ctx.fillStyle = grad; ctx.fill(); ctx.clip();
-  ctx.fillStyle = "rgba(255,255,255,0.12)";
+  ctx.fillStyle = "rgba(255,255,255,0.11)";
   const stripeH = (ph - 32) / 10;
   for (let i = 0; i < 10; i += 2) ctx.fillRect(px, py + 16 + i * stripeH, pw, stripeH);
   ctx.restore();
 
   const lineTL = [topLeft[0] + 12, topLeft[1] + 10], lineTR = [topRight[0] - 12, topRight[1] + 10];
   const lineBR = [botRight[0] - 20, botRight[1] - 10], lineBL = [botLeft[0] + 20, botLeft[1] - 10];
-  ctx.strokeStyle = "rgba(255,255,255,0.72)"; ctx.lineWidth = 3;
+  ctx.strokeStyle = "rgba(255,255,255,0.68)"; ctx.lineWidth = 3;
   ctx.beginPath();
   ctx.moveTo(...lineTL); ctx.lineTo(...lineTR); ctx.lineTo(...lineBR); ctx.lineTo(...lineBL); ctx.closePath();
   ctx.stroke();
@@ -2012,7 +1918,7 @@ async function exportPng() {
   ctx.strokeRect(px + pw / 2 - 256, lineBL[1] - 164, 512, 164);
 
   // Sidebar box
-  const rx = 1260, ry = 90, rw = 436, rh = 986;
+  const rx = 1270, ry = 90, rw = 466, rh = 1006;
   ctx.fillStyle = "#f8fafc";
   drawRoundedRect(ctx, rx, ry, rw, rh, 20); ctx.fill();
   ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2.5; ctx.stroke();
@@ -2025,158 +1931,190 @@ async function exportPng() {
     managerMap[state.managerId]
   ].filter(Boolean);
   await Promise.all(visibleEntities.map(async e => {
-    if (e.photo) {
-      try { imgMap[e.id] = await loadImage(e.photo); } catch {}
-    }
+    if (e.photo) { try { imgMap[e.id] = await loadImage(e.photo); } catch {} }
   }));
 
-  function drawKitCircle(cx, cy, radius, entity, isManager = false) {
+  function drawUniformPng(cx, cy, size, entity, isManager = false) {
     const c = clubObj(entity.club);
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.3)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
-    ctx.beginPath(); ctx.arc(cx, cy, radius + 3, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff"; ctx.fill();
-    ctx.restore();
-
-    ctx.save();
-    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2); ctx.closePath(); ctx.clip();
     if (imgMap[entity.id]) {
-      ctx.drawImage(imgMap[entity.id], cx - radius, cy - radius, radius * 2, radius * 2);
-    } else {
-      ctx.fillStyle = isManager ? "#0f172a" : c.color;
-      ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-      ctx.fillStyle = isManager ? c.color : c.accent;
+      const r = size * 0.48;
+      ctx.save();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.clip();
+      ctx.drawImage(imgMap[entity.id], cx - r, cy - r, r * 2, r * 2);
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2);
+      ctx.strokeStyle = c.color; ctx.lineWidth = 3.5; ctx.stroke();
+      return;
+    }
+
+    const s = size / 64;
+    ctx.save();
+    ctx.translate(cx - 32 * s, cy - 30 * s);
+    ctx.scale(s, s);
+    ctx.shadowColor = "rgba(0,0,0,0.34)";
+    ctx.shadowBlur = 10;
+    ctx.shadowOffsetY = 4;
+
+    if (isManager) {
       ctx.beginPath();
-      ctx.moveTo(cx - radius, cy + radius * 0.42);
-      ctx.lineTo(cx + radius, cy - radius * 0.15);
-      ctx.lineTo(cx + radius, cy + radius);
-      ctx.lineTo(cx - radius, cy + radius);
+      ctx.moveTo(18, 8); ctx.lineTo(25, 5); ctx.lineTo(32, 14); ctx.lineTo(39, 5); ctx.lineTo(46, 8);
+      ctx.lineTo(60, 19); ctx.lineTo(54, 32); ctx.lineTo(47, 28); ctx.lineTo(46, 56);
+      ctx.lineTo(18, 56); ctx.lineTo(17, 28); ctx.lineTo(10, 32); ctx.lineTo(4, 19);
       ctx.closePath();
-      ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.lineJoin = "round"; ctx.stroke();
 
-      ctx.textAlign = "center"; ctx.textBaseline = "middle";
-      ctx.fillStyle = isManager ? "#ffffff" : c.fg;
-      ctx.font = `900 ${Math.round(radius * (isManager ? 0.52 : 0.68))}px sans-serif`;
-      ctx.fillText(isManager ? (entity.initials || "MGR") : String(entity.num), cx, cy - radius * 0.12);
-
-      const pillText = isManager ? L.mgrRole : (entity.initials || "");
-      const pw2 = radius * 0.96, ph2 = radius * 0.38;
-      ctx.fillStyle = "rgba(0,0,0,0.36)";
-      drawRoundedRect(ctx, cx - pw2 / 2, cy + radius * 0.34, pw2, ph2, 4);
-      ctx.fill();
       ctx.fillStyle = "#ffffff";
-      ctx.font = `900 ${Math.round(radius * 0.28)}px sans-serif`;
-      ctx.fillText(pillText, cx, cy + radius * 0.54);
+      ctx.beginPath(); ctx.moveTo(25, 6); ctx.lineTo(32, 26); ctx.lineTo(39, 6); ctx.closePath(); ctx.fill();
+      ctx.fillStyle = c.color;
+      ctx.beginPath(); ctx.moveTo(32, 12); ctx.lineTo(29, 18); ctx.lineTo(32, 33); ctx.lineTo(35, 18); ctx.closePath(); ctx.fill();
+      drawRoundedRect(ctx, 20, 42, 24, 10, 3); ctx.fill();
+      ctx.fillStyle = c.fg;
+      ctx.font = "900 8.5px sans-serif"; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(L.mgrRole, 32, 47.5);
+    } else {
+      ctx.beginPath();
+      ctx.moveTo(19, 7); ctx.lineTo(25, 5);
+      ctx.bezierCurveTo(27, 11, 37, 11, 39, 5);
+      ctx.lineTo(45, 7); ctx.lineTo(60, 18); ctx.lineTo(53, 31); ctx.lineTo(46, 27);
+      ctx.lineTo(46, 56); ctx.lineTo(18, 56); ctx.lineTo(18, 27); ctx.lineTo(11, 31); ctx.lineTo(4, 18);
+      ctx.closePath();
+      ctx.fillStyle = c.color; ctx.fill();
+      ctx.shadowColor = "transparent";
+      ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2.6; ctx.lineJoin = "round"; ctx.stroke();
+
+      // Sleeve trims & side stripes
+      ctx.fillStyle = c.accent;
+      ctx.beginPath(); ctx.moveTo(5, 19); ctx.lineTo(11, 30); ctx.lineTo(14, 28); ctx.lineTo(8, 17); ctx.closePath(); ctx.fill();
+      ctx.beginPath(); ctx.moveTo(59, 19); ctx.lineTo(53, 30); ctx.lineTo(50, 28); ctx.lineTo(56, 17); ctx.closePath(); ctx.fill();
+      ctx.fillRect(19, 28, 3.2, 26.5);
+      ctx.fillRect(41.8, 28, 3.2, 26.5);
+
+      ctx.strokeStyle = c.accent; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(24, 6); ctx.bezierCurveTo(27, 13, 37, 13, 40, 6); ctx.stroke();
+
+      const numStr = String(entity.num);
+      ctx.fillStyle = c.fg;
+      ctx.font = `900 ${numStr.length >= 2 ? 21 : 23}px sans-serif`;
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(numStr, 32, 36);
     }
     ctx.restore();
-
-    ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-    ctx.strokeStyle = c.accent; ctx.lineWidth = 3.5; ctx.stroke();
   }
 
-  function drawPlayerNodePng(cx, cy, player, opts) {
-    const c = clubObj(player.club);
-    const { radius, plateW, plateH, nameFont, clubFont, clubText = cName(player.club), plateGap = 6 } = opts;
-    drawKitCircle(cx, cy, radius, player, false);
-
-    const plateX = cx - plateW / 2, plateY = cy + radius + plateGap;
-    ctx.save();
-    ctx.shadowColor = "rgba(0,0,0,0.32)"; ctx.shadowBlur = 9; ctx.shadowOffsetY = 3;
-    ctx.fillStyle = "rgba(12, 16, 24, 0.94)";
-    drawRoundedRect(ctx, plateX, plateY, plateW, plateH, 8); ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = c.color;
-    ctx.fillRect(plateX, plateY + 3, 5.5, plateH - 6);
-
-    ctx.fillStyle = "#ffffff";
-    ctx.font = `900 ${nameFont}px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif`;
-    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
-    ctx.fillText(pName(player), cx + 2.5, plateY + Math.round(plateH * 0.44), plateW - 14);
-    ctx.fillStyle = "#cbd5e1";
-    ctx.font = `700 ${clubFont}px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif`;
-    ctx.fillText(clubText, cx + 2.5, plateY + Math.round(plateH * 0.84), plateW - 14);
-  }
-
-  // Draw Starters
+  // Draw Starters (Name-First Hero Plates)
   state.slots.forEach(slot => {
     const p = playerMap[slot.playerId];
     if (!p) return;
+    const c = clubObj(p.club);
     const isDense = slot.lineCount >= 5;
-    const plateH = isDense ? 50 : 52;
+    const isFour = slot.lineCount === 4;
+    const kitSize = isDense ? 66 : 74;
+    const plateW = isDense ? 202 : (isFour ? 228 : 254);
+    const plateH = 66;
     const cx = px + (slot.x / 100) * pw;
     const yPct = slot.role === "GK" ? 88.5 : slot.y;
-    const cy = py + (yPct / 100) * ph - plateH / 2;
-    drawPlayerNodePng(cx, cy, p, {
-      radius: isDense ? 42 : 46,
-      plateW: isDense ? 184 : 206,
-      plateH,
-      nameFont: isDense ? 15.5 : 16.5,
-      clubFont: isDense ? 13 : 13.5
-    });
+    const baseY = py + (yPct / 100) * ph;
+
+    drawUniformPng(cx, baseY - 26, kitSize, p, false);
+
+    const plateX = cx - plateW / 2;
+    const plateY = baseY + 6;
+    ctx.save();
+    ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 12; ctx.shadowOffsetY = 4;
+    ctx.fillStyle = "rgba(255,255,255,0.97)";
+    drawRoundedRect(ctx, plateX, plateY, plateW, plateH, 10); ctx.fill();
+    ctx.restore();
+
+    ctx.save();
+    drawRoundedRect(ctx, plateX, plateY, plateW, plateH, 10); ctx.clip();
+    ctx.fillStyle = c.color;
+    ctx.fillRect(plateX, plateY, 8, plateH);
+    ctx.restore();
+
+    ctx.strokeStyle = "rgba(15,23,42,0.16)"; ctx.lineWidth = 1.5;
+    drawRoundedRect(ctx, plateX, plateY, plateW, plateH, 10); ctx.stroke();
+
+    const name = pName(p);
+    const nameSize = name.length >= 11 ? (isDense ? 17 : 19) : (isDense ? 19 : 21.5);
+    ctx.fillStyle = "#0f172a";
+    ctx.font = `900 ${nameSize}px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif`;
+    ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(name, cx + 4, plateY + 33, plateW - 22);
+
+    ctx.fillStyle = "#475569";
+    ctx.font = `800 13.5px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif`;
+    const subTxt = `${cShort(p.club)} · ${roleLabel(p.pos)}${p.type === "mixed" ? " [混]" : ""}`;
+    ctx.fillText(subTxt, cx + 4, plateY + 55, plateW - 22);
   });
 
-  // Draw Manager Section on Right
+  // Right Panel: Manager
   ctx.fillStyle = "#111827";
-  drawRoundedRect(ctx, rx + 14, ry + 14, rw - 28, 38, 10); ctx.fill();
+  drawRoundedRect(ctx, rx + 14, ry + 14, rw - 28, 36, 9); ctx.fill();
   ctx.fillStyle = "#ffffff";
-  ctx.font = "900 17px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+  ctx.font = "900 16px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText(L.managerHead, rx + rw / 2, ry + 34);
+  ctx.fillText(L.managerHead, rx + rw / 2, ry + 32);
 
   const mgr = managerMap[state.managerId];
   if (mgr) {
     const mc = clubObj(mgr.club);
+    const mx = rx + 14, my = ry + 58, mw = rw - 28, mh = 78;
     ctx.fillStyle = "#ffffff";
-    drawRoundedRect(ctx, rx + 14, ry + 60, rw - 28, 86, 14); ctx.fill();
-    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2; ctx.stroke();
-    drawKitCircle(rx + 62, ry + 103, 32, mgr, true);
+    drawRoundedRect(ctx, mx, my, mw, mh, 12); ctx.fill();
+    ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 12); ctx.clip();
+    ctx.fillStyle = mc.color; ctx.fillRect(mx, my, 7, mh); ctx.restore();
+    ctx.strokeStyle = "#cbd5e1"; ctx.lineWidth = 2;
+    drawRoundedRect(ctx, mx, my, mw, mh, 12); ctx.stroke();
+
+    drawUniformPng(mx + 46, my + mh / 2, 54, mgr, true);
     ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
     ctx.fillStyle = "#0f172a";
-    ctx.font = "900 20px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
-    ctx.fillText(pName(mgr), rx + 108, ry + 98, rw - 134);
+    ctx.font = "900 21px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+    ctx.fillText(pName(mgr), mx + 86, my + 36, mw - 102);
     ctx.fillStyle = "#475569";
-    ctx.font = "700 15px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
-    ctx.fillText(cName(mgr.club), rx + 108, ry + 126, rw - 134);
+    ctx.font = "700 14.5px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+    ctx.fillText(`${L.mgrRole} · ${cName(mgr.club)}`, mx + 86, my + 61, mw - 102);
   }
 
-  // Draw Bench 9 Section on Right
-  const benchHeaderY = ry + 158;
+  // Right Panel: Bench 9 (Single-Column Name-First List)
+  const bhY = ry + 148;
   ctx.fillStyle = "#111827";
-  drawRoundedRect(ctx, rx + 14, benchHeaderY, rw - 28, 38, 10); ctx.fill();
+  drawRoundedRect(ctx, rx + 14, bhY, rw - 28, 36, 9); ctx.fill();
   ctx.fillStyle = "#ffffff";
-  ctx.font = "900 17px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+  ctx.font = "900 16px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
   ctx.textAlign = "center"; ctx.textBaseline = "middle";
-  ctx.fillText(L.reserveHead(state.reserves.length), rx + rw / 2, benchHeaderY + 20);
+  ctx.fillText(L.reserveHead(state.reserves.length), rx + rw / 2, bhY + 18);
 
-  const gridTop = benchHeaderY + 48;
-  const rows = Math.max(1, Math.ceil(state.reserves.length / 2));
-  const pad = 14, gapX = 10, gapY = 9;
-  const cardW = Math.floor((rw - pad * 2 - gapX) / 2);
-  const cardH = Math.floor((ry + rh - gridTop - pad - gapY * (rows - 1)) / rows);
+  const listTop = bhY + 46;
+  const count = Math.max(1, state.reserves.length);
+  const gapY = 8;
+  const rowH = Math.min(82, Math.floor((ry + rh - listTop - 14 - gapY * (count - 1)) / count));
 
   state.reserves.forEach((pid, i) => {
     const p = playerMap[pid];
     if (!p) return;
-    const row = Math.floor(i / 2), col = i % 2;
-    const isLastOdd = (i === state.reserves.length - 1) && (state.reserves.length % 2 === 1);
-    const cardX = isLastOdd ? (rx + (rw - cardW) / 2) : (rx + pad + col * (cardW + gapX));
-    const cardY = gridTop + row * (cardH + gapY);
-
+    const c = clubObj(p.club);
+    const cx0 = rx + 14, cy0 = listTop + i * (rowH + gapY), cw = rw - 28;
     ctx.fillStyle = "#ffffff";
-    drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 12); ctx.fill();
-    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 2; ctx.stroke();
+    drawRoundedRect(ctx, cx0, cy0, cw, rowH, 11); ctx.fill();
+    ctx.save(); drawRoundedRect(ctx, cx0, cy0, cw, rowH, 11); ctx.clip();
+    ctx.fillStyle = c.color; ctx.fillRect(cx0, cy0, 7, rowH); ctx.restore();
+    ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1.8;
+    drawRoundedRect(ctx, cx0, cy0, cw, rowH, 11); ctx.stroke();
 
-    const cx = cardX + cardW / 2;
-    const cy = cardY + Math.min(46, Math.round(cardH * 0.36));
-    drawPlayerNodePng(cx, cy, p, {
-      radius: Math.min(34, Math.round(cardH * 0.24)),
-      plateW: cardW - 14,
-      plateH: 44,
-      nameFont: 13.5,
-      clubFont: 11,
-      clubText: L.resClubPos(cShort(p.club), roleLabel(p.pos)),
-      plateGap: 5
-    });
+    drawUniformPng(cx0 + 44, cy0 + rowH / 2, Math.min(54, rowH - 12), p, false);
+
+    ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = "#0f172a";
+    ctx.font = "900 20px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+    ctx.fillText(pName(p), cx0 + 84, cy0 + Math.round(rowH * 0.48), cw - 98);
+
+    ctx.fillStyle = "#475569";
+    ctx.font = "700 14px 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', sans-serif";
+    const sub = `${cName(p.club)} · ${roleLabel(p.pos)}${p.type === "mixed" ? " [混]" : ""}`;
+    ctx.fillText(sub, cx0 + 84, cy0 + Math.round(rowH * 0.80), cw - 98);
   });
 
   const a = document.createElement("a");
